@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | Hunting House BD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body" data-required-role="owner">
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Property Owner Portal</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Landing Page</a>
+        <a href="index.html#properties" class="nav-item">Public Listings</a>
+        <a href="owner-dashboard.html" class="nav-item active">Owner Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="ownerQuickAddBtn">
+          <i class="fa-solid fa-plus"></i> Add Property
+        </button>
+        <button type="button" class="btn btn-primary btn-sm logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Landing Page</a>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="overview"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="add-property"><i class="fa-solid fa-circle-plus"></i> Add New Property</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="my-properties"><i class="fa-solid fa-building"></i> My Properties</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="visits"><i class="fa-regular fa-calendar-check"></i> Tenant Visit Requests</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="complaints"><i class="fa-solid fa-flag"></i> Complaint Management</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="profile"><i class="fa-regular fa-user"></i> Profile Settings</button>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary w-100 logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <!-- Owner Hero Banner -->
+      <div class="dashboard-hero-banner">
+        <div>
+          <div class="dashboard-role-pill"><i class="fa-solid fa-key"></i> Property Owner Portal</div>
+          <h1>Welcome, <span id="dashBannerName">Property Owner</span></h1>
+          <p>List verified rental homes, upload property photos, track Admin approval, and manage tenant visits.</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="bannerAddPropBtn">
+            <i class="fa-solid fa-building-circle-plus"></i> Add New Property
+          </button>
+          <button type="button" class="btn btn-outline logout-trigger" style="color:#fff; border-color:rgba(255,255,255,0.45);">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+          <div class="admin-nav-list">
+            <button type="button" class="admin-nav-btn active" data-section="overview">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="add-property">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-circle-plus"></i> Add New Property</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="my-properties">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-building"></i> My Properties</span>
+              <span class="nav-count-pill" id="navCountMyProps">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="visits">
+              <span class="admin-nav-btn-left"><i class="fa-regular fa-calendar-check"></i> Visit Requests</span>
+              <span class="nav-count-pill" id="navCountOwnerVisits">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="complaints">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-flag"></i> Complaints</span>
+              <span class="nav-count-pill" id="navCountOwnerComplaints">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="profile">
+              <span class="admin-nav-btn-left"><i class="fa-regular fa-id-card"></i> Profile Settings</span>
+            </button>
+          </div>
+
+          <div class="admin-sidebar-footer">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+              <div class="profile-avatar-circle" id="dashAvatar" style="width:2.75rem; height:2.75rem; font-size:1rem; margin-bottom:0;">O</div>
+              <div style="min-width:0;">
+                <strong id="dashUserName" style="display:block; font-size:0.92rem; color:var(--text-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</strong>
+                <small id="dashUserEmail" style="display:block; font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</small>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm w-100 logout-trigger">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <div>
+          <!-- 1. DASHBOARD OVERVIEW SECTION -->
+          <section class="admin-section active" id="section-overview">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-solid fa-building"></i></div>
+                <div>
+                  <span class="kpi-label">My Total Properties</span>
+                  <div class="kpi-value" id="ownerKpiTotalProps">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-shield-check"></i></div>
+                <div>
+                  <span class="kpi-label">Verified (Live Public)</span>
+                  <div class="kpi-value" id="ownerKpiVerifiedProps">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div>
+                  <span class="kpi-label">Pending Verification</span>
+                  <div class="kpi-value" id="ownerKpiPendingProps">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon red"><i class="fa-solid fa-circle-xmark"></i></div>
+                <div>
+                  <span class="kpi-label">Rejected Properties</span>
+                  <div class="kpi-value" id="ownerKpiRejectedProps">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-regular fa-calendar-check"></i></div>
+                <div>
+                  <span class="kpi-label">Pending Visit Requests</span>
+                  <div class="kpi-value" id="ownerKpiPendingVisits">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-handshake"></i></div>
+                <div>
+                  <span class="kpi-label">Confirmed Visits</span>
+                  <div class="kpi-value" id="ownerKpiConfirmedVisits">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <h2 class="dash-card-title" style="margin-bottom:0;">
+                  <i class="fa-regular fa-calendar-check"></i> Recent Tenant Visit Requests
+                </h2>
+                <button type="button" class="btn btn-outline btn-sm" id="overviewVisitsBtn">
+                  Manage All Visits
+                </button>
+              </div>
+              <div id="ownerOverviewVisitsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 2. ADD NEW PROPERTY + UPLOAD IMAGES SECTION -->
+          <section class="admin-section" id="section-add-property">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-building-circle-plus"></i> Add New Rental Property</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.5rem;">
+                Submitted listings remain <strong>Pending</strong> until verified by an Admin. Only Admin-verified properties appear in public search results.
+              </p>
+
+              <form id="addPropertyForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propTitle">Property Title <span class="required">*</span></label>
+                    <input type="text" id="propTitle" class="form-control" placeholder="e.g. Sunlit 3-BHK Family Flat in Bashundhara" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propType">Property Type <span class="required">*</span></label>
+                    <select id="propType" class="form-select" required>
+                      <option value="Family Apartment">Family Apartment</option>
+                      <option value="Bachelor Mess">Bachelor Mess</option>
+                      <option value="Studio Apartment">Studio Apartment</option>
+                      <option value="Luxury Duplex">Luxury Duplex</option>
+                      <option value="Sublet">Sublet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propLocation">Location / Neighborhood <span class="required">*</span></label>
+                    <select id="propLocation" class="form-select" required>
+                      <option value="">Select neighborhood...</option>
+                      <option value="Bashundhara R/A">Bashundhara R/A, Dhaka</option>
+                      <option value="Gulshan">Gulshan 1 & 2, Dhaka</option>
+                      <option value="Banani">Banani, Dhaka</option>
+                      <option value="Dhanmondi">Dhanmondi, Dhaka</option>
+                      <option value="Uttara">Uttara, Dhaka</option>
+                      <option value="Mirpur">Mirpur & DOHS, Dhaka</option>
+                      <option value="Mohakhali DOHS">Mohakhali DOHS, Dhaka</option>
+                      <option value="Mohammadpur">Mohammadpur, Dhaka</option>
+                      <option value="Chattogram">Chattogram (Panchlaish / Nasirabad)</option>
+                      <option value="Sylhet">Sylhet (Shahjalal Upashahar)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propAddress">Full Street Address <span class="required">*</span></label>
+                    <input type="text" id="propAddress" class="form-control" placeholder="e.g. House 14, Road 7, Block D, Bashundhara R/A" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propRent">Monthly Rent (৳ BDT) <span class="required">*</span></label>
+                    <input type="number" id="propRent" class="form-control" min="1000" placeholder="e.g. 28000" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propSize">Property Size (sq.ft) <span class="required">*</span></label>
+                    <input type="number" id="propSize" class="form-control" min="80" placeholder="e.g. 1550" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propBedrooms">Bedrooms <span class="required">*</span></label>
+                    <input type="number" id="propBedrooms" class="form-control" min="0" max="20" value="3" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propBathrooms">Bathrooms <span class="required">*</span></label>
+                    <input type="number" id="propBathrooms" class="form-control" min="1" max="20" value="3" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propServiceCharge">Service Charge (৳/month)</label>
+                    <input type="number" id="propServiceCharge" class="form-control" min="0" value="3500">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propUtilities">Estimated Utilities (DESCO/WASA ৳)</label>
+                    <input type="number" id="propUtilities" class="form-control" min="0" value="2500">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="propGasType">Gas Supply Type</label>
+                    <select id="propGasType" class="form-select">
+                      <option value="Titas Pipeline">Titas Pipeline</option>
+                      <option value="LPG Cylinder">LPG Cylinder</option>
+                      <option value="LPG Central">LPG Central</option>
+                      <option value="Karnaphuli Gas">Karnaphuli Gas</option>
+                      <option value="None">None</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="propFloor">Floor Level</label>
+                    <input type="text" id="propFloor" class="form-control" placeholder="e.g. 5th Floor (Lift Available)">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="propDescription">Description <span class="required">*</span></label>
+                  <textarea id="propDescription" rows="4" class="form-control" style="height:auto; padding-top:0.75rem;" placeholder="Describe rooms, sunlight, surroundings, parking, and rules (min 20 characters)..." required></textarea>
+                </div>
+
+                <!-- Facilities -->
+                <div class="form-group">
+                  <label>Facilities & Amenities</label>
+                  <div class="facilities-grid" id="addFacilitiesGrid">
+                    <label class="facility-check-pill"><input type="checkbox" value="24/7 Generator Backup"> 24/7 Generator</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Titas Gas Line"> Titas Gas Line</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Elevator / Lift"> Elevator / Lift</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Dedicated Parking"> Dedicated Parking</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="CCTV Security"> CCTV Security</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="High-Speed Fiber Net"> Fiber Internet</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="South Facing"> South Facing</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Rooftop Access"> Rooftop Access</label>
+                  </div>
+                  <input type="text" id="propCustomFacilities" class="form-control" style="margin-top:0.65rem;" placeholder="Extra facilities (comma-separated, e.g. Solar Backup, Mosque Nearby)">
+                </div>
+
+                <!-- Multiple Images Upload -->
+                <div class="form-group">
+                  <label>Upload Property Images (Multiple JPG/PNG/WEBP, max 5MB each) <span class="required">*</span></label>
+                  <div class="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p style="font-size:0.9rem; font-weight:600; color:var(--text-dark); margin-bottom:0.35rem;">
+                      Select multiple images from your device
+                    </p>
+                    <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;">
+                      Files are validated and stored securely via multer on the server.
+                    </p>
+                    <input type="file" id="addImageFilesInput" multiple accept="image/jpeg,image/png,image/webp" style="display:none;">
+                    <button type="button" class="btn btn-outline btn-sm" id="triggerAddUploadBtn">
+                      <i class="fa-solid fa-images"></i> Choose & Upload Images
+                    </button>
+                  </div>
+
+                  <div style="display:flex; gap:0.6rem; margin-top:0.75rem;">
+                    <input type="url" id="addImageUrlInput" class="form-control" placeholder="Or paste an image URL (https://...)">
+                    <button type="button" class="btn btn-outline btn-sm" id="addImageUrlBtn">Add URL</button>
+                  </div>
+
+                  <div class="uploaded-thumbs-grid" id="addUploadedThumbs"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="submitNewPropertyBtn">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Property for Admin Verification
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- 3. MY PROPERTIES & VERIFICATION STATUS SECTION -->
+          <section class="admin-section" id="section-my-properties">
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <div>
+                  <h2 class="dash-card-title" style="margin-bottom:0.2rem;">
+                    <i class="fa-solid fa-building"></i> My Properties & Verification Status
+                  </h2>
+                  <p style="font-size:0.84rem; color:var(--text-muted);">
+                    Showing only properties owned by your account.
+                  </p>
+                </div>
+                <div class="dash-toolbar-filters" style="flex:0 0 auto;">
+                  <select id="ownerPropStatusFilter" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="pending">Pending Verification</option>
+                    <option value="verified">Verified (Public)</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                </div>
+              </div>
+              <div id="ownerPropertiesContainer"></div>
+            </div>
+          </section>
+
+          <!-- 4. TENANT VISIT REQUESTS SECTION -->
+          <section class="admin-section" id="section-visits">
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <h2 class="dash-card-title" style="margin-bottom:0;">
+                  <i class="fa-regular fa-calendar-check"></i> Tenant Visit Requests
+                </h2>
+                <select id="ownerVisitStatusFilter" class="form-select" style="max-width:220px; height:2.6rem;">
+                  <option value="">All Requests</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="completed">Completed</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div id="ownerVisitsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 5. COMPLAINT MANAGEMENT SECTION -->
+          <section class="admin-section" id="section-complaints">
+            <div class="dash-card" style="margin-bottom:1.5rem;">
+              <h2 class="dash-card-title"><i class="fa-solid fa-flag"></i> Submit a Complaint or Support Request</h2>
+              <form id="ownerComplaintForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ownerCompCategory">Category</label>
+                    <select id="ownerCompCategory" class="form-select">
+                      <option value="Tenant Dispute">Tenant Dispute</option>
+                      <option value="Duplicate Listing">Report Duplicate / Broker Clone</option>
+                      <option value="Technical Issue">Technical Issue</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ownerCompSubject">Subject <span class="required">*</span></label>
+                    <input type="text" id="ownerCompSubject" class="form-control" placeholder="Brief summary of the issue" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="ownerCompDesc">Description <span class="required">*</span></label>
+                  <textarea id="ownerCompDesc" rows="3" class="form-control" style="height:auto; padding-top:0.75rem;" placeholder="Provide full details (min 10 characters)..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Complaint
+                </button>
+              </form>
+            </div>
+
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-list-check"></i> My Submitted Complaints</h2>
+              <div id="ownerComplaintsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 6. PROFILE SETTINGS SECTION -->
+          <section class="admin-section" id="section-profile">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-regular fa-id-card"></i> Owner Profile Settings</h2>
+              <form id="ownerProfileForm" style="max-width:620px;">
+                <div class="form-group">
+                  <label for="profName">Full Name <span class="required">*</span></label>
+                  <input type="text" id="profName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email Address (Read-Only)</label>
+                  <input type="email" id="profEmail" class="form-control" disabled style="opacity:0.7;">
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone Number (BD) <span class="required">*</span></label>
+                  <input type="tel" id="profPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="profAddress">Address <span class="required">*</span></label>
+                  <input type="text" id="profAddress" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Edit Property -->
+  <div class="modal-backdrop" id="editPropertyModal">
+    <div class="modal-dialog edit-prop-modal-dialog">
+      <button class="modal-close" id="closeEditPropertyModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="auth-header">
+        <h3>Edit Property</h3>
+        <p>Updating your property resets its verification status to Pending for Admin review.</p>
+      </div>
+      <form id="editPropertyForm">
+        <input type="hidden" id="editPropId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPropTitle">Property Title <span class="required">*</span></label>
+            <input type="text" id="editPropTitle" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editPropType">Property Type <span class="required">*</span></label>
+            <select id="editPropType" class="form-select" required>
+              <option value="Family Apartment">Family Apartment</option>
+              <option value="Bachelor Mess">Bachelor Mess</option>
+              <option value="Studio Apartment">Studio Apartment</option>
+              <option value="Luxury Duplex">Luxury Duplex</option>
+              <option value="Sublet">Sublet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPropLocation">Location <span class="required">*</span></label>
+            <input type="text" id="editPropLocation" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editPropAddress">Address <span class="required">*</span></label>
+            <input type="text" id="editPropAddress" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPropRent">Monthly Rent (৳) <span class="required">*</span></label>
+            <input type="number" id="editPropRent" class="form-control" min="1000" required>
+          </div>
+          <div class="form-group">
+            <label for="editPropSize">Property Size (sq.ft) <span class="required">*</span></label>
+            <input type="number" id="editPropSize" class="form-control" min="80" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPropBedrooms">Bedrooms <span class="required">*</span></label>
+            <input type="number" id="editPropBedrooms" class="form-control" min="0" max="20" required>
+          </div>
+          <div class="form-group">
+            <label for="editPropBathrooms">Bathrooms <span class="required">*</span></label>
+            <input type="number" id="editPropBathrooms" class="form-control" min="1" max="20" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editPropDescription">Description <span class="required">*</span></label>
+          <textarea id="editPropDescription" rows="3" class="form-control" style="height:auto; padding-top:0.75rem;" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="editPropFacilities">Facilities (comma-separated)</label>
+          <input type="text" id="editPropFacilities" class="form-control" placeholder="Generator, Lift, Titas Gas">
+        </div>
+
+        <div class="form-group">
+          <label>Manage Property Images</label>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+            <input type="file" id="editImageFilesInput" multiple accept="image/jpeg,image/png,image/webp" style="display:none;">
+            <button type="button" class="btn btn-outline btn-sm" id="triggerEditUploadBtn">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload More Images
+            </button>
+          </div>
+          <div class="uploaded-thumbs-grid" id="editUploadedThumbs"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-floppy-disk"></i> Save Property Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/owner-dashboard.js"></script>
+</body>
+</html>

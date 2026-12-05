@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Hunting House BD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body" data-required-role="admin">
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Admin Governance Console</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Landing Page</a>
+        <a href="index.html#properties" class="nav-item">Public Listings</a>
+        <a href="admin-dashboard.html" class="nav-item active">Admin Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="refreshAllBtn">
+          <i class="fa-solid fa-rotate"></i> Refresh Data
+        </button>
+        <button type="button" class="btn btn-primary btn-sm logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Landing Page</a>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="overview"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="users"><i class="fa-solid fa-users"></i> Manage Users</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="properties"><i class="fa-solid fa-building-circle-check"></i> Properties & Verification</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="duplicates"><i class="fa-solid fa-copy"></i> Duplicate Detection</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="visits"><i class="fa-regular fa-calendar-check"></i> Visit Management</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="complaints"><i class="fa-solid fa-gavel"></i> Complaint Management</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="reports"><i class="fa-solid fa-chart-line"></i> Reports & Analytics</button>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary w-100 logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <!-- Admin Banner -->
+      <div class="dashboard-hero-banner" style="background: linear-gradient(135deg, #0a311d 0%, #0f4b2c 100%);">
+        <div>
+          <div class="dashboard-role-pill"><i class="fa-solid fa-user-shield"></i> Authorized Admin Console</div>
+          <h1>Welcome, <span id="dashBannerName">Administrator</span></h1>
+          <p id="adminIdentityLine">Live MongoDB Governance • Users, Verification, Anti-Duplicate, Visits, Complaints & Analytics</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="exportReportCsvBtn">
+            <i class="fa-solid fa-file-csv"></i> Export Summary Report
+          </button>
+          <button type="button" class="btn btn-outline logout-trigger" style="color:#fff; border-color:rgba(255,255,255,0.45);">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+          <div class="admin-nav-list">
+            <button type="button" class="admin-nav-btn active" data-section="overview">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-chart-pie"></i> Overview</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="users">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-users"></i> Manage Users</span>
+              <span class="nav-count-pill" id="navCountUsers">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="properties">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-shield-check"></i> Properties & Verify</span>
+              <span class="nav-count-pill" id="navCountPending">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="duplicates">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-copy"></i> Duplicate Alerts</span>
+              <span class="nav-count-pill" id="navCountDuplicates">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="visits">
+              <span class="admin-nav-btn-left"><i class="fa-regular fa-calendar-check"></i> Visit Requests</span>
+              <span class="nav-count-pill" id="navCountVisits">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="complaints">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-gavel"></i> Complaints</span>
+              <span class="nav-count-pill" id="navCountComplaints">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="reports">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-chart-column"></i> Reports & Analytics</span>
+            </button>
+          </div>
+
+          <!-- Compact Admin Profile Summary -->
+          <div class="admin-sidebar-footer">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+              <div class="profile-avatar-circle" id="dashAvatar" style="width:2.75rem; height:2.75rem; font-size:1rem; margin-bottom:0;">A</div>
+              <div style="min-width:0;">
+                <strong id="dashUserName" style="display:block; font-size:0.92rem; color:var(--text-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</strong>
+                <small id="dashUserEmail" style="display:block; font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</small>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm w-100 logout-trigger">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <div>
+          <!-- 1. DASHBOARD OVERVIEW SECTION -->
+          <section class="admin-section active" id="section-overview">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                <div>
+                  <span class="kpi-label">Total Users</span>
+                  <div class="kpi-value" id="kpiTotalUsers">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-solid fa-key"></i></div>
+                <div>
+                  <span class="kpi-label">Total Owners</span>
+                  <div class="kpi-value" id="kpiTotalOwners">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-person-shelter"></i></div>
+                <div>
+                  <span class="kpi-label">Total Tenants</span>
+                  <div class="kpi-value" id="kpiTotalTenants">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-solid fa-city"></i></div>
+                <div>
+                  <span class="kpi-label">Total Properties</span>
+                  <div class="kpi-value" id="kpiTotalProperties">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div>
+                  <span class="kpi-label">Pending Properties</span>
+                  <div class="kpi-value" id="kpiPendingProperties">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-shield-check"></i></div>
+                <div>
+                  <span class="kpi-label">Verified Properties</span>
+                  <div class="kpi-value" id="kpiVerifiedProperties">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Live Operational KPIs -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon red"><i class="fa-solid fa-copy"></i></div>
+                <div>
+                  <span class="kpi-label">Duplicate Alerts</span>
+                  <div class="kpi-value" id="kpiDuplicateAlerts">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-regular fa-calendar-check"></i></div>
+                <div>
+                  <span class="kpi-label">Total Visit Requests</span>
+                  <div class="kpi-value" id="kpiTotalVisits">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon amber"><i class="fa-solid fa-gavel"></i></div>
+                <div>
+                  <span class="kpi-label">Open Complaints</span>
+                  <div class="kpi-value" id="kpiOpenComplaints">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Queue on Overview -->
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <h2 class="dash-card-title" style="margin-bottom:0;">
+                  <i class="fa-solid fa-clipboard-check"></i> Pending Property Verification Queue
+                </h2>
+                <button type="button" class="btn btn-outline btn-sm" id="viewAllPropsShortcut">
+                  View All Properties
+                </button>
+              </div>
+              <div id="overviewPendingQueue">
+                <div class="empty-state-box"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading live queue from MongoDB...</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. MANAGE USERS SECTION -->
+          <section class="admin-section" id="section-users">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-users-gear"></i> Manage Registered Users</h2>
+              <div class="dash-toolbar">
+                <div class="dash-toolbar-filters">
+                  <input type="text" id="userSearchInput" class="form-control" placeholder="Search name, email, phone...">
+                  <select id="userRoleFilter" class="form-select">
+                    <option value="">All Roles</option>
+                    <option value="owner">Owner</option>
+                    <option value="tenant">Tenant</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <select id="userStatusFilter" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="suspended">Suspended / Deactivated</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="applyUserFilterBtn">
+                  <i class="fa-solid fa-filter"></i> Filter
+                </button>
+              </div>
+              <div id="usersTableContainer"></div>
+            </div>
+          </section>
+
+          <!-- 3. MANAGE PROPERTIES & VERIFICATION SECTION -->
+          <section class="admin-section" id="section-properties">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-building-circle-check"></i> Property Management & Verification</h2>
+              <div class="dash-toolbar">
+                <div class="dash-toolbar-filters">
+                  <input type="text" id="propSearchInput" class="form-control" placeholder="Search title, location, address...">
+                  <select id="propStatusFilter" class="form-select">
+                    <option value="">All Verification Status</option>
+                    <option value="pending">Pending Review</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <select id="propTypeFilter" class="form-select">
+                    <option value="all">All Property Types</option>
+                    <option value="Family Apartment">Family Apartment</option>
+                    <option value="Bachelor Mess">Bachelor Mess</option>
+                    <option value="Studio Apartment">Studio Apartment</option>
+                    <option value="Luxury Duplex">Luxury Duplex</option>
+                    <option value="Sublet">Sublet</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="applyPropFilterBtn">
+                  <i class="fa-solid fa-filter"></i> Filter
+                </button>
+              </div>
+              <div id="propertiesTableContainer"></div>
+            </div>
+          </section>
+
+          <!-- 4. DUPLICATE LISTING DETECTION SECTION -->
+          <section class="admin-section" id="section-duplicates">
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <div>
+                  <h2 class="dash-card-title" style="margin-bottom:0.25rem;">
+                    <i class="fa-solid fa-copy"></i> Duplicate Listing Detection
+                  </h2>
+                  <p style="font-size:0.86rem; color:var(--text-muted);" id="dupScanSummary">
+                    Scanning MongoDB properties for matching addresses, images, and specifications.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="runDupScanBtn">
+                  <i class="fa-solid fa-magnifying-glass"></i> Re-Scan Listings
+                </button>
+              </div>
+              <div id="duplicatesContainer"></div>
+            </div>
+          </section>
+
+          <!-- 5. VISIT MANAGEMENT SECTION -->
+          <section class="admin-section" id="section-visits">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-regular fa-calendar-check"></i> Visit Management</h2>
+              <div class="dash-toolbar">
+                <div class="dash-toolbar-filters">
+                  <select id="visitStatusFilter" class="form-select">
+                    <option value="all">All Visit Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="rescheduled">Rescheduled</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="applyVisitFilterBtn">
+                  <i class="fa-solid fa-rotate"></i> Refresh Visits
+                </button>
+              </div>
+              <div id="visitsTableContainer"></div>
+            </div>
+          </section>
+
+          <!-- 6. COMPLAINT MANAGEMENT SECTION -->
+          <section class="admin-section" id="section-complaints">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-gavel"></i> Complaint Management</h2>
+              <div class="dash-toolbar">
+                <div class="dash-toolbar-filters">
+                  <select id="complaintStatusFilter" class="form-select">
+                    <option value="">All Complaints</option>
+                    <option value="open">Open</option>
+                    <option value="in_review">In Review</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="dismissed">Dismissed</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="applyComplaintFilterBtn">
+                  <i class="fa-solid fa-rotate"></i> Refresh Complaints
+                </button>
+              </div>
+              <div id="complaintsTableContainer"></div>
+            </div>
+          </section>
+
+          <!-- 7. REPORTS & ANALYTICS SECTION -->
+          <section class="admin-section" id="section-reports">
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <div>
+                  <h2 class="dash-card-title" style="margin-bottom:0.25rem;">
+                    <i class="fa-solid fa-chart-line"></i> Reports & Analytics
+                  </h2>
+                  <p style="font-size:0.85rem; color:var(--text-muted);" id="reportGeneratedTime">
+                    Computed dynamically from live MongoDB collections.
+                  </p>
+                </div>
+                <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="refreshReportsBtn">
+                    <i class="fa-solid fa-rotate"></i> Regenerate Report
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="downloadCsvBtn">
+                    <i class="fa-solid fa-download"></i> Download CSV Summary
+                  </button>
+                </div>
+              </div>
+              <div id="reportsContainer"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Verify / Reject Property -->
+  <div class="modal-backdrop" id="verifyModal">
+    <div class="modal-dialog auth-dialog">
+      <button class="modal-close" id="closeVerifyModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="auth-header">
+        <h3 id="verifyModalTitle">Property Verification</h3>
+        <p id="verifyModalSubtitle">Review and update verification status.</p>
+      </div>
+      <form id="verifyPropertyForm">
+        <input type="hidden" id="verifyPropId">
+        <div class="form-group">
+          <label for="verifyStatusSelect">Verification Decision</label>
+          <select id="verifyStatusSelect" class="form-select" required>
+            <option value="verified">Approve (Verified)</option>
+            <option value="rejected">Reject Listing</option>
+            <option value="pending">Keep Pending</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="verifyNotesInput">Verification / Rejection Notes</label>
+          <textarea id="verifyNotesInput" rows="3" class="form-control" style="height:auto; padding-top:0.75rem;" placeholder="e.g. NID and DESCO utility bill verified, or reason for rejection..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-check"></i> Save Verification Decision
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Respond to Complaint -->
+  <div class="modal-backdrop" id="complaintModal">
+    <div class="modal-dialog auth-dialog">
+      <button class="modal-close" id="closeComplaintModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="auth-header">
+        <h3 id="complaintModalSubject">Manage Complaint</h3>
+        <p id="complaintModalDesc" style="margin-top:0.4rem;"></p>
+      </div>
+      <form id="complaintUpdateForm">
+        <input type="hidden" id="complaintEditId">
+        <div class="form-group">
+          <label for="complaintStatusSelect">Status</label>
+          <select id="complaintStatusSelect" class="form-select" required>
+            <option value="open">Open</option>
+            <option value="in_review">In Review</option>
+            <option value="resolved">Resolved</option>
+            <option value="dismissed">Dismissed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="complaintAdminResponse">Admin Response</label>
+          <textarea id="complaintAdminResponse" rows="4" class="form-control" style="height:auto; padding-top:0.75rem;" placeholder="Write official resolution notes for the user..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-paper-plane"></i> Update Complaint
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

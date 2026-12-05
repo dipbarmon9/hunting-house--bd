@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Hunting House BD</title>
+  <meta name="description" content="Create your Hunting House BD account as a Tenant or Property Owner to find or list verified rental homes in Bangladesh.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared Landing Styles + Auth Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-left">
+        <span><i class="fa-solid fa-shield-halved"></i> 100% Physically Verified Homes in Dhaka, Chattogram & Sylhet</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+8801700123456"><i class="fa-solid fa-phone"></i> +880 1700-123456</a>
+        <span class="divider">|</span>
+        <a href="index.html#contact"><i class="fa-regular fa-clock"></i> 24/7 Tenant Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper" id="mainHeader">
+    <div class="container navbar-container">
+      <a href="index.html#home" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-house-chimney-window"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Find Your True Home</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#home" class="nav-item">Home</a>
+        <a href="index.html#about" class="nav-item">About Us</a>
+        <a href="index.html#properties" class="nav-item">Properties</a>
+        <a href="index.html#features" class="nav-item">Features</a>
+        <a href="index.html#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">
+          <i class="fa-regular fa-user"></i> Login
+        </a>
+        <a href="register.html" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </a>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small">
+            <i class="fa-solid fa-house-chimney-window"></i>
+          </div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="index.html#home" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="index.html#about" class="mobile-nav-item"><i class="fa-solid fa-circle-info"></i> About Us</a>
+        <a href="index.html#properties" class="mobile-nav-item"><i class="fa-solid fa-city"></i> Properties</a>
+        <a href="index.html#features" class="mobile-nav-item"><i class="fa-solid fa-star"></i> Key Features</a>
+        <a href="index.html#contact" class="mobile-nav-item"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="login.html" class="btn btn-outline w-100">
+          <i class="fa-regular fa-user"></i> Login
+        </a>
+        <a href="register.html" class="btn btn-primary w-100">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <!-- Main Registration Section -->
+  <main class="auth-page-section">
+    <div class="container">
+      <div class="auth-layout">
+        <!-- Left Brand Panel -->
+        <div class="auth-showcase">
+          <div>
+            <div class="auth-showcase-badge">
+              <i class="fa-solid fa-shield-check"></i>
+              <span>Verified Bangladeshi Rental Network</span>
+            </div>
+            <h1>Create Your <span>Hunting House BD</span> Account</h1>
+            <p class="auth-showcase-desc">
+              Join thousands of tenants and property owners connecting directly across Dhaka, Chattogram, and Sylhet with zero middleman fees.
+            </p>
+
+            <div class="auth-benefits">
+              <div class="auth-benefit-item">
+                <i class="fa-solid fa-ban"></i>
+                <div>
+                  <h4>0% Broker Commission</h4>
+                  <p>Deal directly with verified landlords or genuine tenants.</p>
+                </div>
+              </div>
+              <div class="auth-benefit-item">
+                <i class="fa-solid fa-calculator"></i>
+                <div>
+                  <h4>Transparent Total Costs</h4>
+                  <p>Clear rent, service charge, DESCO, Titas gas & WASA breakdowns.</p>
+                </div>
+              </div>
+              <div class="auth-benefit-item">
+                <i class="fa-solid fa-copy"></i>
+                <div>
+                  <h4>Anti-Duplicate Protection</h4>
+                  <p>Automated duplicate detection keeps the marketplace clean and honest.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-showcase-footer">
+            <i class="fa-solid fa-arrow-left"></i>
+            <a href="index.html">Back to Landing Page</a>
+          </div>
+        </div>
+
+        <!-- Right Registration Form Card -->
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h2>Register New Account</h2>
+            <p>Choose your role and complete your profile details below.</p>
+          </div>
+
+          <div class="auth-alert" id="registerAlert" role="alert"></div>
+
+          <form id="registerPageForm" novalidate>
+            <!-- Role Selection (Owner or Tenant only) -->
+            <div class="form-group">
+              <label>I am registering as a <span class="required">*</span></label>
+              <div class="role-pill-grid">
+                <label class="role-choice">
+                  <input type="radio" name="role" value="tenant" checked>
+                  <span class="role-choice-icon"><i class="fa-solid fa-user"></i></span>
+                  <span class="role-choice-text">
+                    <strong>Tenant</strong>
+                    <small>Looking for a rental home</small>
+                  </span>
+                </label>
+
+                <label class="role-choice">
+                  <input type="radio" name="role" value="owner">
+                  <span class="role-choice-icon"><i class="fa-solid fa-key"></i></span>
+                  <span class="role-choice-text">
+                    <strong>Owner</strong>
+                    <small>Posting rental properties</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFullName">Full Name <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-user"></i>
+                  <input
+                    type="text"
+                    id="regFullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="e.g. Tanvir Ahmed"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+                <div class="form-error">Full name must be at least 2 characters.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Email Address <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-envelope"></i>
+                  <input
+                    type="email"
+                    id="regEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="tanvir@example.com"
+                    autocomplete="email"
+                    required
+                  >
+                </div>
+                <div class="form-error">Please enter a valid email address.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regPhone">Phone Number (BD) <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-phone"></i>
+                  <input
+                    type="tel"
+                    id="regPhone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="01712345678"
+                    autocomplete="tel"
+                    required
+                  >
+                </div>
+                <div class="form-error">Enter a valid BD mobile number (e.g. 01712345678).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="regAddress">Current Address <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <input
+                    type="text"
+                    id="regAddress"
+                    name="address"
+                    class="form-control"
+                    placeholder="e.g. Bashundhara R/A, Dhaka"
+                    autocomplete="street-address"
+                    required
+                  >
+                </div>
+                <div class="form-error">Address must be at least 5 characters.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regPassword">Password <span class="required">*</span></label>
+                <div class="input-wrap password-wrap">
+                  <i class="fa-solid fa-lock"></i>
+                  <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    class="form-control"
+                    placeholder="Minimum 6 characters"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="regPassword"
+                    aria-label="Toggle password visibility"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div class="form-error">Password must be at least 6 characters.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="input-wrap password-wrap">
+                  <i class="fa-solid fa-lock"></i>
+                  <input
+                    type="password"
+                    id="regConfirmPassword"
+                    name="confirmPassword"
+                    class="form-control"
+                    placeholder="Re-enter password"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="regConfirmPassword"
+                    aria-label="Toggle confirm password visibility"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div class="form-error">Passwords do not match.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2" id="regSubmitBtn">
+              <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+          </form>
+
+          <div class="auth-divider"><span>Already registered?</span></div>
+
+          <p class="auth-switch-link">
+            Already have an account? <a href="login.html">Sign In here</a>
+          </p>
+
+          <div class="security-note">
+            <i class="fa-solid fa-user-lock"></i>
+            <span>Note: Admin accounts are provisioned securely by system administrators and cannot be created via public registration.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification Box -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

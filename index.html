@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunting House BD | Find Verified Rental Homes in Bangladesh</title>
+  <meta name="description" content="Hunting House BD is Bangladesh's premier house rental platform. Discover verified apartments, flats, and bachelor messes with transparent pricing and direct owner connection.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-left">
+        <span><i class="fa-solid fa-shield-halved"></i> 100% Physically Verified Homes in Dhaka, Chattogram & Sylhet</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+8801700123456"><i class="fa-solid fa-phone"></i> +880 1700-123456</a>
+        <span class="divider">|</span>
+        <a href="#contact"><i class="fa-regular fa-clock"></i> 24/7 Tenant Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper" id="mainHeader">
+    <div class="container navbar-container">
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-house-chimney-window"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Find Your True Home</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active">Home</a>
+        <a href="#about" class="nav-item">About Us</a>
+        <a href="#properties" class="nav-item">Properties</a>
+        <a href="#features" class="nav-item">Features</a>
+        <a href="#how-it-works" class="nav-item">How It Works</a>
+        <a href="#roles" class="nav-item">User Roles</a>
+        <a href="#calculator" class="nav-item">Cost Calculator</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <!-- Nav Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="loginBtn">
+          <i class="fa-regular fa-user"></i> Login
+        </button>
+        <button class="btn btn-primary btn-sm" id="registerBtn">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </button>
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small">
+            <i class="fa-solid fa-house-chimney-window"></i>
+          </div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="#home" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#about" class="mobile-nav-item"><i class="fa-solid fa-circle-info"></i> About Us</a>
+        <a href="#properties" class="mobile-nav-item"><i class="fa-solid fa-city"></i> Properties</a>
+        <a href="#features" class="mobile-nav-item"><i class="fa-solid fa-star"></i> Key Features</a>
+        <a href="#how-it-works" class="mobile-nav-item"><i class="fa-solid fa-route"></i> How It Works</a>
+        <a href="#roles" class="mobile-nav-item"><i class="fa-solid fa-users-gear"></i> User Roles</a>
+        <a href="#calculator" class="mobile-nav-item"><i class="fa-solid fa-calculator"></i> Cost Calculator</a>
+        <a href="#contact" class="mobile-nav-item"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button class="btn btn-outline w-100" id="mLogBtn">
+          <i class="fa-regular fa-user"></i> Login
+        </button>
+        <button class="btn btn-primary w-100" id="mRegBtn">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg-overlay"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-in">
+          <span class="pulse-dot"></span>
+          <span>#1 Trusted House Finding Platform in Bangladesh</span>
+        </div>
+        <h1 class="hero-title animate-slide-up">
+          Find a Place to <br><span class="highlight-text">Call Home</span>
+        </h1>
+        <p class="hero-subtitle animate-slide-up delay-1">
+          Discover verified rental homes, compare costs and find your perfect home in Bangladesh without duplicate listings or deceitful brokers.
+        </p>
+
+        <!-- Quick Stats Banner -->
+        <div class="hero-quick-stats animate-slide-up delay-2">
+          <div class="stat-pill">
+            <i class="fa-solid fa-shield-check text-green"></i>
+            <span><strong>100%</strong> Verified Listings</span>
+          </div>
+          <div class="stat-pill">
+            <i class="fa-solid fa-ban text-green"></i>
+            <span><strong>0%</strong> Fake Middlemen</span>
+          </div>
+          <div class="stat-pill">
+            <i class="fa-solid fa-calculator text-green"></i>
+            <span><strong>Transparent</strong> Total Utility Costs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Search Filter Box -->
+      <div class="hero-search-wrapper animate-slide-up delay-3">
+        <div class="search-box-card">
+          <div class="search-tabs">
+            <button class="search-tab active" data-type="all">
+              <i class="fa-solid fa-border-all"></i> All Rentals
+            </button>
+            <button class="search-tab" data-type="family">
+              <i class="fa-solid fa-people-roof"></i> Family Flat
+            </button>
+            <button class="search-tab" data-type="bachelor">
+              <i class="fa-solid fa-user-group"></i> Bachelor Room
+            </button>
+            <button class="search-tab" data-type="studio">
+              <i class="fa-solid fa-door-open"></i> Studio / Duplex
+            </button>
+          </div>
+
+          <form class="search-form" id="propertySearchForm">
+            <!-- Location Field -->
+            <div class="form-group search-group">
+              <label for="searchLocation">
+                <i class="fa-solid fa-location-dot"></i> Location
+              </label>
+              <div class="input-with-icon">
+                <select id="searchLocation" class="form-select">
+                  <option value="">All Neighborhoods (BD)</option>
+                  <option value="Gulshan">Gulshan 1 & 2, Dhaka</option>
+                  <option value="Banani">Banani, Dhaka</option>
+                  <option value="Dhanmondi">Dhanmondi, Dhaka</option>
+                  <option value="Uttara">Uttara, Dhaka</option>
+                  <option value="Bashundhara R/A">Bashundhara R/A, Dhaka</option>
+                  <option value="Mirpur">Mirpur (DOHS & Sec 1-14), Dhaka</option>
+                  <option value="Mohakhali DOHS">Mohakhali DOHS, Dhaka</option>
+                  <option value="Chattogram">Panchlaish / Nasirabad, Chattogram</option>
+                  <option value="Sylhet">Shahjalal Upashahar, Sylhet</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Property Type Field -->
+            <div class="form-group search-group">
+              <label for="searchType">
+                <i class="fa-solid fa-building"></i> Property Type
+              </label>
+              <div class="input-with-icon">
+                <select id="searchType" class="form-select">
+                  <option value="">All Property Types</option>
+                  <option value="Family Apartment">Family Apartment</option>
+                  <option value="Bachelor Mess">Bachelor Mess / Seat</option>
+                  <option value="Studio Apartment">Executive Studio</option>
+                  <option value="Luxury Duplex">Luxury Duplex House</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Monthly Budget Field -->
+            <div class="form-group search-group">
+              <label for="searchBudget">
+                <i class="fa-solid fa-bangladeshi-taka-sign"></i> Max Monthly Budget
+              </label>
+              <div class="input-with-icon">
+                <select id="searchBudget" class="form-select">
+                  <option value="999999">Any Budget</option>
+                  <option value="15000">Up to ৳ 15,000</option>
+                  <option value="25000">Up to ৳ 25,000</option>
+                  <option value="40000">Up to ৳ 40,000</option>
+                  <option value="60000">Up to ৳ 60,000</option>
+                  <option value="100000">Up to ৳ 100,000+</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bedrooms Field -->
+            <div class="form-group search-group">
+              <label for="searchBeds">
+                <i class="fa-solid fa-bed"></i> Bedrooms
+              </label>
+              <div class="input-with-icon">
+                <select id="searchBeds" class="form-select">
+                  <option value="">Any Bedrooms</option>
+                  <option value="1">1 Bedroom</option>
+                  <option value="2">2 Bedrooms</option>
+                  <option value="3">3 Bedrooms</option>
+                  <option value="4">4+ Bedrooms</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group search-btn-group">
+              <button type="submit" class="btn btn-primary search-submit-btn" id="searchSubmitBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Popular Tags -->
+          <div class="popular-tags">
+            <span class="tags-label"><i class="fa-solid fa-fire"></i> Popular in Dhaka:</span>
+            <button type="button" class="quick-filter-tag" data-loc="Bashundhara R/A">Bashundhara R/A</button>
+            <button type="button" class="quick-filter-tag" data-loc="Dhanmondi">Dhanmondi Lake</button>
+            <button type="button" class="quick-filter-tag" data-loc="Gulshan">Gulshan Diplomatic</button>
+            <button type="button" class="quick-filter-tag" data-loc="Uttara">Uttara Metro Sector</button>
+            <button type="button" class="quick-filter-tag" data-loc="Mirpur">Mirpur DOHS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Statistics Strip -->
+  <section class="stats-strip">
+    <div class="container stats-container">
+      <div class="stat-card">
+        <div class="stat-icon-wrap">
+          <i class="fa-solid fa-house-circle-check"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-number" data-target="3800">3,800+</h3>
+          <p class="stat-label">Verified Listings</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-number" data-target="22000">22,000+</h3>
+          <p class="stat-label">Happy Renters</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap">
+          <i class="fa-solid fa-city"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-number" data-target="45">45+</h3>
+          <p class="stat-label">Thanas & Zones Covered</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap">
+          <i class="fa-solid fa-shield-virus"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-number">0%</h3>
+          <p class="stat-label">Duplicate/Fraud Guarantee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="about-section section-padding" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Left: Image & Badge Showcase -->
+        <div class="about-visual">
+          <div class="about-image-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Modern Bangladeshi Home" class="about-main-img">
+            <div class="about-badge-card">
+              <div class="badge-icon">
+                <i class="fa-solid fa-handshake-simple"></i>
+              </div>
+              <div class="badge-content">
+                <h4>Direct Connection</h4>
+                <p>Owners & tenants meet directly with zero shady middleman cuts.</p>
+              </div>
+            </div>
+            <div class="about-experience-card">
+              <span class="exp-number">100%</span>
+              <span class="exp-text">Authentic Physical Verification</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="about-content">
+          <div class="section-tag">
+            <i class="fa-solid fa-circle-nodes"></i> About Hunting House BD
+          </div>
+          <h2 class="section-title">
+            Revolutionizing How Bangladesh <br><span class="text-green">Finds & Rents Homes</span>
+          </h2>
+          <p class="section-lead">
+            In bustling metropolitan centers like Dhaka, Chattogram, and Sylhet, finding a rental home has historically meant chasing ripped "To-Let" notices in the summer heat, confronting dishonest middlemen, and falling victim to phantom duplicate listings.
+          </p>
+          <p class="section-body">
+            <strong>Hunting House BD</strong> was born as an academic innovation project with a single goal: build a reliable digital bridge connecting verified property owners directly with genuine tenants. We eliminate broker harassment, verify landlord credentials physically, and expose the complete picture of hidden utility bills upfront.
+          </p>
+
+          <!-- Core Pillars -->
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <div>
+                <h5>Verified Ownership</h5>
+                <p>No unauthorized sub-agents. Every listing is physically inspected & verified against utility paper trail.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <i class="fa-solid fa-receipt"></i>
+              </div>
+              <div>
+                <h5>True Cost Transparency</h5>
+                <p>Clear separation between base rent, generator charges, DESCO meters, Titas gas and lift maintenance.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div>
+                <h5>Student & Family Friendly</h5>
+                <p>Dedicated search filters for bachelor university students, working bachelors, and modern families.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a href="#properties" class="btn btn-primary">
+              <i class="fa-solid fa-compass"></i> Explore Verified Houses
+            </a>
+            <a href="#how-it-works" class="btn btn-outline">
+              <i class="fa-solid fa-circle-play"></i> How We Protect You
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Section -->
+  <section class="properties-section section-padding bg-light" id="properties">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag">
+          <i class="fa-solid fa-house-chimney"></i> Verified Real Estate
+        </div>
+        <h2 class="section-title">Featured Properties in Bangladesh</h2>
+        <p class="section-subtitle">
+          Hand-picked, physically inspected flats and apartments available for immediate occupancy.
+        </p>
+      </div>
+
+      <!-- Filter Category Buttons -->
+      <div class="property-filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Properties</button>
+        <button class="filter-btn" data-filter="Family Apartment">Family Apartments</button>
+        <button class="filter-btn" data-filter="Bachelor Mess">Bachelor Friendly</button>
+        <button class="filter-btn" data-filter="Studio Apartment">Executive Studios</button>
+        <button class="filter-btn" data-filter="Luxury Duplex">Luxury Duplex</button>
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="properties-grid" id="propertiesContainer">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <i class="fa-solid fa-magnifying-glass-location"></i>
+        <h3>No Properties Match Your Search</h3>
+        <p>Try broadening your filters, increasing your budget limit, or clearing search keywords.</p>
+        <button class="btn btn-primary btn-sm" id="resetSearchBtn">
+          <i class="fa-solid fa-rotate-left"></i> Reset All Filters
+        </button>
+      </div>
+
+      <!-- Load More / Bottom Bar -->
+      <div class="properties-footer text-center">
+        <p class="listings-count" id="listingsCountText">Showing 8 of 8 verified properties</p>
+        <button class="btn btn-secondary" id="browseMoreBtn">
+          <i class="fa-solid fa-building-circle-check"></i> Browse All 3,800+ Listings
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features Section -->
+  <section class="features-section section-padding" id="features">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Built for Bangladesh
+        </div>
+        <h2 class="section-title">Key Platform Features</h2>
+        <p class="section-subtitle">
+          Engineered to solve the real, deep-rooted pain points of tenanting and property leasing in Bangladeshi cities.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-network-wired text-green"></i>
+          </div>
+          <h3 class="feature-title">Smart House Matching Algorithm</h3>
+          <p class="feature-desc">
+            Our recommendation engine takes your university or workplace transit time, lifestyle preference (family vs. bachelor), and strict budget constraints to recommend the best fit homes automatically.
+          </p>
+          <div class="feature-badge">AI Powered</div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card highlight-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-copy text-green"></i>
+          </div>
+          <h3 class="feature-title">Duplicate Listing Detection</h3>
+          <p class="feature-desc">
+            Proprietary image perceptual hashing and address clustering stop sneaky third-party brokers from listing the same flat five times at different inflated prices. Clean, singular listings only.
+          </p>
+          <div class="feature-badge">Zero Fraud</div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-chart-line text-green"></i>
+          </div>
+          <h3 class="feature-title">Rent Comparison & Analytics</h3>
+          <p class="feature-desc">
+            Compare average square-foot rental rates across Dhanmondi, Gulshan, Banani, and Uttara. Never sign an unfair lease without seeing recent actual transaction averages in the vicinity.
+          </p>
+          <div class="feature-badge">Fair Market</div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-calculator text-green"></i>
+          </div>
+          <h3 class="feature-title">Total Cost Calculation</h3>
+          <p class="feature-desc">
+            A flat listed at ৳25,000 often ends up costing ৳33,000 in Dhaka. Our calculator includes service charge, lift & generator fuel, DESCO pre-paid estimation, and Titas gas upfront.
+          </p>
+          <div class="feature-badge">No Surprises</div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-calendar-check text-green"></i>
+          </div>
+          <h3 class="feature-title">Seamless Visit Scheduling</h3>
+          <p class="feature-desc">
+            Schedule on-site apartment visits or requesting live video walkthroughs with the property owner. Automated SMS and calendar synchronization prevent missed appointments.
+          </p>
+          <div class="feature-badge">One-Click Booking</div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green-light">
+            <i class="fa-solid fa-shield-halved text-green"></i>
+          </div>
+          <h3 class="feature-title">Verified Property Listings</h3>
+          <p class="feature-desc">
+            Each listing receives a green verification shield once our local agents verify utility bill authenticity, flat readiness, safety compliance, and direct owner identification.
+          </p>
+          <div class="feature-badge">100% Genuine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Total Cost Calculator Widget Section -->
+  <section class="calculator-section section-padding bg-dark" id="calculator">
+    <div class="container">
+      <div class="calc-wrapper">
+        <div class="calc-info">
+          <div class="section-tag light-tag">
+            <i class="fa-solid fa-calculator"></i> Transparent Living
+          </div>
+          <h2 class="section-title text-white">
+            Calculate Your <br><span class="text-green-accent">True Living Cost</span>
+          </h2>
+          <p class="text-light-muted">
+            In Bangladesh, base rent is only part of the story. Try our live calculator to preview what an apartment truly costs each month before making a deposit.
+          </p>
+
+          <div class="cost-breakdown-tips">
+            <div class="tip-row">
+              <i class="fa-solid fa-check text-green-accent"></i>
+              <span>Building maintenance, guard & elevator generator</span>
+            </div>
+            <div class="tip-row">
+              <i class="fa-solid fa-check text-green-accent"></i>
+              <span>Electricity (DESCO / DPDC / NESCO prepaid units)</span>
+            </div>
+            <div class="tip-row">
+              <i class="fa-solid fa-check text-green-accent"></i>
+              <span>Government pipeline gas vs. LPG cylinder cost</span>
+            </div>
+            <div class="tip-row">
+              <i class="fa-solid fa-check text-green-accent"></i>
+              <span>WASA water bill & trash collection fees</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Form & Output -->
+        <div class="calc-card">
+          <h3 class="calc-card-title"><i class="fa-solid fa-sliders"></i> Monthly Cost Estimator</h3>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calcRent">Base Monthly Rent (৳)</label>
+              <span class="calc-val-display" id="rentDisplay">৳ 28,000</span>
+            </div>
+            <input type="range" id="calcRent" min="8000" max="100000" step="1000" value="28000" class="custom-range">
+          </div>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calcService">Service & Maintenance Charge (৳)</label>
+              <span class="calc-val-display" id="serviceDisplay">৳ 4,500</span>
+            </div>
+            <input type="range" id="calcService" min="1000" max="15000" step="500" value="4500" class="custom-range">
+          </div>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calcUtilities">Electricity, Water & Waste (৳)</label>
+              <span class="calc-val-display" id="utilitiesDisplay">৳ 3,000</span>
+            </div>
+            <input type="range" id="calcUtilities" min="1000" max="12000" step="500" value="3000" class="custom-range">
+          </div>
+
+          <div class="calc-input-group">
+            <label>Gas Line Type</label>
+            <div class="radio-pill-group">
+              <label class="radio-pill">
+                <input type="radio" name="gasType" value="1080" checked>
+                <span>Titas Pipeline (৳ 1,080)</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gasType" value="1600">
+                <span>LPG Cylinder (~৳ 1,600)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Total Result Box -->
+          <div class="calc-result-box">
+            <div class="calc-result-header">
+              <span>Estimated Real Out-of-Pocket Cost</span>
+              <span class="badge-accent">Per Month</span>
+            </div>
+            <div class="calc-total-amount" id="totalCostDisplay">৳ 36,580</div>
+            <div class="calc-breakdown-subtext">
+              Advance deposit requirement (Typically 2 months): <strong id="depositDisplay">৳ 56,000</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-section section-padding bg-light" id="how-it-works">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag">
+          <i class="fa-solid fa-stairs"></i> Simple 4-Step Process
+        </div>
+        <h2 class="section-title">How Hunting House BD Works</h2>
+        <p class="section-subtitle">
+          From first click to receiving your house keys, our platform ensures a smooth, scam-free journey.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <h3 class="step-title">Create an Account</h3>
+          <p class="step-desc">
+            Sign up in under 60 seconds as a Tenant, Student, or Property Owner using your mobile number or email.
+          </p>
+          <div class="step-connector"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <i class="fa-solid fa-magnifying-glass-location"></i>
+          </div>
+          <h3 class="step-title">Search Properties</h3>
+          <p class="step-desc">
+            Filter thousands of verified houses by Dhaka neighborhood, budget, bedroom count, and bachelor suitability.
+          </p>
+          <div class="step-connector"></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <i class="fa-solid fa-code-compare"></i>
+          </div>
+          <h3 class="step-title">Compare Houses</h3>
+          <p class="step-desc">
+            Review detailed photos, true utility costs, floor levels, parking availability, and owner policies side-by-side.
+          </p>
+          <div class="step-connector"></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <h3 class="step-title">Schedule a Visit</h3>
+          <p class="step-desc">
+            Book a physical tour or high-definition live video walkthrough directly with the landlord and finalize your agreement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Roles Section -->
+  <section class="roles-section section-padding" id="roles">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag">
+          <i class="fa-solid fa-users"></i> Tailored Ecosystem
+        </div>
+        <h2 class="section-title">Designed for Every Participant</h2>
+        <p class="section-subtitle">
+          Hunting House BD unifies the entire Bangladeshi rental ecosystem into three transparent and protected user roles.
+        </p>
+      </div>
+
+      <div class="roles-grid">
+        <!-- Role 1: Tenant -->
+        <div class="role-card">
+          <div class="role-header tenant-theme">
+            <div class="role-icon">
+              <i class="fa-solid fa-person-shelter"></i>
+            </div>
+            <div class="role-badge">Primary User</div>
+            <h3 class="role-title">The Tenant</h3>
+            <p class="role-summary">Looking for a verified, secure, and affordable rental home.</p>
+          </div>
+          <div class="role-body">
+            <ul class="role-perks">
+              <li><i class="fa-solid fa-circle-check text-green"></i> Free searching with 0% brokerage fees</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Real-time cost estimator & utility calculators</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Instant visit scheduling with landlords</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Save favorite properties to comparison lists</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Guaranteed verified owner direct contact</li>
+            </ul>
+            <div class="role-action">
+              <button class="btn btn-primary w-100 open-reg-role" data-role="tenant">
+                Join as a Tenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2: House Owner -->
+        <div class="role-card featured-role">
+          <div class="role-header owner-theme">
+            <div class="role-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <div class="role-badge popular">Most Rewarding</div>
+            <h3 class="role-title">The Property Owner</h3>
+            <p class="role-summary">Landlords seeking dignified, responsible, and verified tenants.</p>
+          </div>
+          <div class="role-body">
+            <ul class="role-perks">
+              <li><i class="fa-solid fa-circle-check text-green"></i> Post unlimited rental units with high-res photos</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Verified tenant profile check & background filter</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Stop receiving nuisance middleman calls</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Automated schedule management for flat viewings</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Official tenancy agreement digital templates</li>
+            </ul>
+            <div class="role-action">
+              <button class="btn btn-secondary w-100 open-reg-role" data-role="owner">
+                List Your Property
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 3: Platform Admin -->
+        <div class="role-card">
+          <div class="role-header admin-theme">
+            <div class="role-icon">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="role-badge">Governance</div>
+            <h3 class="role-title">The Admin</h3>
+            <p class="role-summary">Ensuring safety, verifying listings, and stopping duplicate fraud.</p>
+          </div>
+          <div class="role-body">
+            <ul class="role-perks">
+              <li><i class="fa-solid fa-circle-check text-green"></i> Review and approve new landlord submissions</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Audit perceptual hashing duplicate alert triggers</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Dispatch physical ground verification agents</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Resolve tenant-owner disputes & reports</li>
+              <li><i class="fa-solid fa-circle-check text-green"></i> Oversee marketplace health & analytics</li>
+            </ul>
+            <div class="role-action">
+              <button class="btn btn-outline w-100" id="adminPortalNoticeBtn">
+                Admin Console Preview
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section section-padding bg-light">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="section-tag">
+          <i class="fa-solid fa-heart"></i> Voices of Trust
+        </div>
+        <h2 class="section-title">What Bangladeshi Renters & Owners Say</h2>
+        <p class="section-subtitle">
+          Real stories from students, corporate professionals, and homeowners across Dhaka.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "As an NSU student moving from Rajshahi to Bashundhara R/A, bachelor house hunting was a nightmare. Through Hunting House BD, I found a verified 2-bed flat in Block C in 3 days with zero broker fee!"
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Tanvir Ahmed" class="author-avatar">
+            <div>
+              <h5 class="author-name">Tanvir Ahmed</h5>
+              <span class="author-sub">Student, North South University</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "The Total Cost Calculator is a lifesaver. Other platforms only show the rent, but Hunting House BD included the generator, DESCO, and service fees so our family had zero budget shock."
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Farhana Yasmin" class="author-avatar">
+            <div>
+              <h5 class="author-name">Engr. Salman Mahmud</h5>
+              <span class="author-sub">Tenant at Dhanmondi 9/A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "I own two 3-BHK flats in Uttara Sector 11. Previously, random local brokers kept stealing my pictures and posting with fake numbers. Hunting House BD’s duplicate detection solved that completely."
+          </p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Rafiqul Islam" class="author-avatar">
+            <div>
+              <h5 class="author-name">Rafiqul Islam Chowdhury</h5>
+              <span class="author-sub">Apartment Owner, Uttara</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section section-padding" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-panel">
+          <div class="section-tag light-tag">
+            <i class="fa-solid fa-headset"></i> Get In Touch
+          </div>
+          <h2 class="section-title text-white">
+            We’re Here to Help You <br><span class="text-green-accent">Find Peace of Mind</span>
+          </h2>
+          <p class="contact-intro">
+            Have questions about listing your apartment? Need assistance verifying a property in Dhaka? Our support team is ready to assist you.
+          </p>
+
+          <div class="contact-details-list">
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="detail-text">
+                <h6>Headquarters</h6>
+                <p>House 42, Road 11, Block D, Banani, Dhaka-1213, Bangladesh</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="detail-text">
+                <h6>Phone & WhatsApp Support</h6>
+                <p>+880 1700-123456 / +880 1800-987654</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="detail-text">
+                <h6>Official Inquiries</h6>
+                <p>support@huntinghousebd.com / info@huntinghousebd.com</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="detail-icon">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+              <div class="detail-text">
+                <h6>Working Hours</h6>
+                <p>Saturday – Thursday: 9:00 AM – 8:00 PM (BST)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- University Startup Badge -->
+          <div class="academic-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+              <span>An Academic Startup Initiative</span>
+              <small>Developed by Full-Stack Computer Science Engineers in Bangladesh</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card">
+          <div class="form-header">
+            <h3>Send Us a Message</h3>
+            <p>Fill out the form below and our team will get back to you within 2 hours.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-user"></i>
+                  <input type="text" id="contactName" name="name" class="form-control" placeholder="e.g. Asif Mahmud" required>
+                </div>
+                <div class="form-error" id="nameError">Please enter your full name.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-envelope"></i>
+                  <input type="email" id="contactEmail" name="email" class="form-control" placeholder="asif@example.com" required>
+                </div>
+                <div class="form-error" id="emailError">Please enter a valid email address.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject <span class="required">*</span></label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-tag"></i>
+                <select id="contactSubject" name="subject" class="form-control" required>
+                  <option value="">Select inquiry topic...</option>
+                  <option value="General Question">General Question</option>
+                  <option value="Property Verification Request">Property Verification Request</option>
+                  <option value="Report Duplicate Listing">Report Duplicate / Fraud Listing</option>
+                  <option value="Landlord Partnership">Landlord Property Onboarding</option>
+                  <option value="Technical Support">Technical Support / Bug Report</option>
+                </select>
+              </div>
+              <div class="form-error" id="subjectError">Please select a subject.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message <span class="required">*</span></label>
+              <div class="input-wrap text-area-wrap">
+                <i class="fa-regular fa-comment-dots"></i>
+                <textarea id="contactMessage" name="message" rows="5" class="form-control" placeholder="Write your message here... Mention your area or property ID if applicable." required></textarea>
+              </div>
+              <div class="form-error" id="messageError">Message must be at least 15 characters long.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" id="contactSubmitBtn">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <!-- Col 1: Brand Info -->
+        <div class="footer-col brand-col">
+          <a href="#home" class="logo footer-logo">
+            <div class="logo-icon">
+              <i class="fa-solid fa-house-chimney-window"></i>
+            </div>
+            <div class="logo-text">
+              <span class="brand-name text-white">Hunting House <span class="brand-badge">BD</span></span>
+              <span class="brand-tagline">Find Your True Home</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Hunting House BD is Bangladesh’s dedicated rental house finding web platform. Connecting verified house owners and aspiring tenants across Dhaka, Chattogram, and Sylhet with transparent pricing and direct scheduling.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+            <li><a href="#about"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+            <li><a href="#properties"><i class="fa-solid fa-angle-right"></i> Browse Properties</a></li>
+            <li><a href="#features"><i class="fa-solid fa-angle-right"></i> Key Features</a></li>
+            <li><a href="#how-it-works"><i class="fa-solid fa-angle-right"></i> How It Works</a></li>
+            <li><a href="#roles"><i class="fa-solid fa-angle-right"></i> User Roles & Access</a></li>
+            <li><a href="#calculator"><i class="fa-solid fa-angle-right"></i> Cost Calculator</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Popular Dhaka Zones -->
+        <div class="footer-col">
+          <h4 class="footer-title">Popular Zones</h4>
+          <ul class="footer-links">
+            <li><a href="#properties" class="zone-link" data-zone="Gulshan"><i class="fa-solid fa-location-dot"></i> Gulshan 1 & 2</a></li>
+            <li><a href="#properties" class="zone-link" data-zone="Banani"><i class="fa-solid fa-location-dot"></i> Banani & DOHS</a></li>
+            <li><a href="#properties" class="zone-link" data-zone="Dhanmondi"><i class="fa-solid fa-location-dot"></i> Dhanmondi Residential</a></li>
+            <li><a href="#properties" class="zone-link" data-zone="Uttara"><i class="fa-solid fa-location-dot"></i> Uttara Sectors 1-14</a></li>
+            <li><a href="#properties" class="zone-link" data-zone="Bashundhara R/A"><i class="fa-solid fa-location-dot"></i> Bashundhara R/A</a></li>
+            <li><a href="#properties" class="zone-link" data-zone="Mirpur"><i class="fa-solid fa-location-dot"></i> Mirpur & DOHS</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter & Contact -->
+        <div class="footer-col">
+          <h4 class="footer-title">Stay Updated</h4>
+          <p class="footer-sub-text">
+            Subscribe to receive alerts for new verified house listings in your preferred Dhaka neighborhood.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <div class="newsletter-input-wrap">
+              <input type="email" id="newsletterEmail" placeholder="Enter your email" required class="newsletter-input">
+              <button type="submit" class="btn btn-primary newsletter-btn" aria-label="Subscribe">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+          <div class="footer-trust-badge">
+            <i class="fa-solid fa-shield-cat text-green"></i>
+            <span>Verified Tenancy Verification • 0% Broker Harassment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p class="copyright-text">
+          &copy; <span id="currentYear">2026</span> <strong>Hunting House BD</strong>. All rights reserved. Built with pride for Bangladesh.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#" class="legal-link">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#" class="legal-link">Terms of Service</a>
+          <span class="sep">•</span>
+          <a href="#" class="legal-link">Tenancy Act BD</a>
+          <span class="sep">•</span>
+          <a href="#" class="legal-link">Safety Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS & POPUPS ================= -->
+
+  <!-- 1. Authentication Modal (Login & Register) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-dialog auth-dialog">
+      <button class="modal-close" id="closeAuthModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" data-target="loginFormBox">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+        <button class="auth-tab" id="tabRegister" data-target="registerFormBox">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </button>
+      </div>
+
+      <!-- Login Box -->
+      <div class="auth-box active" id="loginFormBox">
+        <div class="auth-header">
+          <h3>Welcome Back!</h3>
+          <p>Login to view your saved properties and scheduled visits.</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginIdentifier">Email or Phone Number</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="text" id="loginIdentifier" class="form-control" placeholder="017xxxxxxxx or name@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-pass" id="forgotPassLink">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+        </form>
+        <div class="auth-footer-prompt">
+          Don't have an account? <button type="button" class="link-btn" id="switchToReg">Register here</button>
+        </div>
+      </div>
+
+      <!-- Register Box -->
+      <div class="auth-box" id="registerFormBox">
+        <div class="auth-header">
+          <h3>Create an Account</h3>
+          <p>Join thousands finding safe rental homes across Bangladesh.</p>
+        </div>
+        <form id="registerForm">
+          <div class="role-selector-pills">
+            <label class="role-pill-option active">
+              <input type="radio" name="accountRole" value="tenant" checked>
+              <span><i class="fa-solid fa-user"></i> Tenant</span>
+            </label>
+            <label class="role-pill-option">
+              <input type="radio" name="accountRole" value="owner">
+              <span><i class="fa-solid fa-key"></i> House Owner</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="regName" class="form-control" placeholder="e.g. Shakib Al Hasan" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="regEmail" class="form-control" placeholder="shakib@gmail.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Bangladeshi Mobile Number</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="regPhone" class="form-control" placeholder="+880 17XXXXXXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Create Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" required>
+              <span>I agree to Hunting House BD <a href="#" class="link-underline">Terms & Privacy</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-2">
+            <i class="fa-solid fa-user-plus"></i> Complete Registration
+          </button>
+        </form>
+        <div class="auth-footer-prompt">
+          Already registered? <button type="button" class="link-btn" id="switchToLogin">Log in here</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Property Details Modal -->
+  <div class="modal-backdrop" id="propertyDetailsModal">
+    <div class="modal-dialog property-modal-dialog">
+      <button class="modal-close" id="closePropertyModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="propertyModalBody">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Schedule Visit Modal -->
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal-dialog schedule-dialog">
+      <button class="modal-close" id="closeScheduleModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="schedule-header">
+        <div class="schedule-icon-badge">
+          <i class="fa-solid fa-calendar-check text-green"></i>
+        </div>
+        <h3 id="schedulePropertyName">Schedule a House Visit</h3>
+        <p id="schedulePropertyLocation" class="text-muted"><i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh</p>
+      </div>
+
+      <form id="scheduleVisitForm">
+        <input type="hidden" id="schedulePropertyId" value="">
+
+        <div class="form-group">
+          <label>Visit Type</label>
+          <div class="radio-pill-group">
+            <label class="radio-pill">
+              <input type="radio" name="visitType" value="Physical Visit" checked>
+              <span><i class="fa-solid fa-person-walking"></i> On-Site Physical Visit</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="visitType" value="Video Walkthrough">
+              <span><i class="fa-solid fa-video"></i> Live WhatsApp Video Tour</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="visitDate">Preferred Date <span class="required">*</span></label>
+            <input type="date" id="visitDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="visitTime">Preferred Time Slot <span class="required">*</span></label>
+            <select id="visitTime" class="form-control" required>
+              <option value="">Choose slot...</option>
+              <option value="Morning (10:00 AM - 12:00 PM)">Morning (10:00 AM - 12:00 PM)</option>
+              <option value="Afternoon (02:00 PM - 04:00 PM)">Afternoon (02:00 PM - 04:00 PM)</option>
+              <option value="Late Afternoon (04:30 PM - 06:30 PM)">Late Afternoon (04:30 PM - 06:30 PM)</option>
+              <option value="Evening (07:00 PM - 08:30 PM)">Evening (07:00 PM - 08:30 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="visitorName">Your Name <span class="required">*</span></label>
+            <input type="text" id="visitorName" class="form-control" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="visitorPhone">Contact Number <span class="required">*</span></label>
+            <input type="tel" id="visitorPhone" class="form-control" placeholder="+880 17XXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="visitorNotes">Special Note or Question for Landlord (Optional)</label>
+          <textarea id="visitorNotes" rows="2" class="form-control" placeholder="e.g. We are a family of 4 looking to move from next month."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" id="confirmScheduleBtn">
+          <i class="fa-solid fa-calendar-check"></i> Confirm Appointment
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>

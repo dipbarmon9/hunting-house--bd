@@ -1,0 +1,11 @@
+# Dependencies & system files
+node_modules/
+.env
+uploads/
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+.vscode/
+.idea/

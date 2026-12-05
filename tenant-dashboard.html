@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Dashboard | Hunting House BD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body" data-required-role="tenant">
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Tenant Workspace</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Landing Page</a>
+        <a href="index.html#properties" class="nav-item">Public Listings</a>
+        <a href="tenant-dashboard.html" class="nav-item active">Tenant Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="tenantQuickMatchBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Smart Match
+        </button>
+        <button type="button" class="btn btn-primary btn-sm logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Landing Page</a>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="overview"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="search"><i class="fa-solid fa-magnifying-glass"></i> Search Houses</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="matching"><i class="fa-solid fa-network-wired"></i> Smart House Matching</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="compare"><i class="fa-solid fa-code-compare"></i> Compare Properties</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="saved"><i class="fa-solid fa-heart"></i> Saved Properties</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="visits"><i class="fa-regular fa-calendar-check"></i> My Visit Requests</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="history"><i class="fa-solid fa-clock-rotate-left"></i> Booking History</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="calculator"><i class="fa-solid fa-calculator"></i> Total Cost Calculator</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="complaints"><i class="fa-solid fa-flag"></i> Submit Complaints</button>
+        <button type="button" class="mobile-nav-item mobile-sec-link" data-section="profile"><i class="fa-regular fa-id-card"></i> Profile Settings</button>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary w-100 logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <!-- Tenant Banner -->
+      <div class="dashboard-hero-banner">
+        <div>
+          <div class="dashboard-role-pill"><i class="fa-solid fa-person-shelter"></i> Tenant Workspace</div>
+          <h1>Welcome, <span id="dashBannerName">Tenant</span></h1>
+          <p>Search verified homes, run Smart House Matching, compare true monthly costs, and book property visits.</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="bannerSearchBtn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search Verified Homes
+          </button>
+          <button type="button" class="btn btn-outline logout-trigger" style="color:#fff; border-color:rgba(255,255,255,0.45);">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+          <div class="admin-nav-list">
+            <button type="button" class="admin-nav-btn active" data-section="overview">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-chart-pie"></i> Dashboard Overview</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="search">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-magnifying-glass"></i> Search Houses</span>
+              <span class="nav-count-pill" id="navCountVerified">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="matching">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-network-wired"></i> Smart Matching</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="compare">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-code-compare"></i> Compare Properties</span>
+              <span class="nav-count-pill" id="navCountCompare">0</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="saved">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-heart"></i> Saved Properties</span>
+              <span class="nav-count-pill" id="navCountSaved">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="visits">
+              <span class="admin-nav-btn-left"><i class="fa-regular fa-calendar-check"></i> My Visit Requests</span>
+              <span class="nav-count-pill" id="navCountActiveVisits">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="history">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-clock-rotate-left"></i> Booking History</span>
+              <span class="nav-count-pill" id="navCountHistory">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="calculator">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-calculator"></i> Total Cost Calculator</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="complaints">
+              <span class="admin-nav-btn-left"><i class="fa-solid fa-flag"></i> Submit Complaints</span>
+              <span class="nav-count-pill" id="navCountTenantComplaints">—</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-section="profile">
+              <span class="admin-nav-btn-left"><i class="fa-regular fa-id-card"></i> Profile Settings</span>
+            </button>
+          </div>
+
+          <div class="admin-sidebar-footer">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+              <div class="profile-avatar-circle" id="dashAvatar" style="width:2.75rem; height:2.75rem; font-size:1rem; margin-bottom:0;">T</div>
+              <div style="min-width:0;">
+                <strong id="dashUserName" style="display:block; font-size:0.92rem; color:var(--text-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</strong>
+                <small id="dashUserEmail" style="display:block; font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</small>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm w-100 logout-trigger">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div>
+          <!-- 1. DASHBOARD OVERVIEW -->
+          <section class="admin-section active" id="section-overview">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-shield-check"></i></div>
+                <div>
+                  <span class="kpi-label">Verified Homes Available</span>
+                  <div class="kpi-value" id="tenantKpiVerified">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon red"><i class="fa-solid fa-heart"></i></div>
+                <div>
+                  <span class="kpi-label">Saved Favorites</span>
+                  <div class="kpi-value" id="tenantKpiSaved">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon blue"><i class="fa-regular fa-calendar-check"></i></div>
+                <div>
+                  <span class="kpi-label">Active Visit Requests</span>
+                  <div class="kpi-value" id="tenantKpiActiveVisits">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div>
+                  <span class="kpi-label">Past Bookings</span>
+                  <div class="kpi-value" id="tenantKpiHistory">—</div>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon amber"><i class="fa-solid fa-flag"></i></div>
+                <div>
+                  <span class="kpi-label">Open Complaints</span>
+                  <div class="kpi-value" id="tenantKpiComplaints">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <h2 class="dash-card-title" style="margin-bottom:0;">
+                  <i class="fa-regular fa-calendar-check"></i> Upcoming Scheduled Visits
+                </h2>
+                <button type="button" class="btn btn-outline btn-sm" id="overviewToVisitsBtn">
+                  View All Visits
+                </button>
+              </div>
+              <div id="tenantOverviewVisitsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 2. SEARCH HOUSES -->
+          <section class="admin-section" id="section-search">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-magnifying-glass"></i> Search Verified Houses</h2>
+              <div class="dash-toolbar">
+                <div class="dash-toolbar-filters">
+                  <input type="text" id="tSearchKeyword" class="form-control" placeholder="Keyword (title, area, feature)...">
+                  <select id="tSearchLocation" class="form-select">
+                    <option value="">All Neighborhoods</option>
+                    <option value="Bashundhara R/A">Bashundhara R/A</option>
+                    <option value="Gulshan">Gulshan</option>
+                    <option value="Banani">Banani</option>
+                    <option value="Dhanmondi">Dhanmondi</option>
+                    <option value="Uttara">Uttara</option>
+                    <option value="Mirpur">Mirpur</option>
+                    <option value="Mohakhali DOHS">Mohakhali DOHS</option>
+                    <option value="Chattogram">Chattogram</option>
+                    <option value="Sylhet">Sylhet</option>
+                  </select>
+                  <select id="tSearchType" class="form-select">
+                    <option value="">All Property Types</option>
+                    <option value="Family Apartment">Family Apartment</option>
+                    <option value="Bachelor Mess">Bachelor Mess</option>
+                    <option value="Studio Apartment">Studio Apartment</option>
+                    <option value="Luxury Duplex">Luxury Duplex</option>
+                    <option value="Sublet">Sublet</option>
+                  </select>
+                  <input type="number" id="tSearchMaxRent" class="form-control" placeholder="Max Rent (৳)">
+                  <select id="tSearchBeds" class="form-select">
+                    <option value="">Any Beds</option>
+                    <option value="1">1 Bed</option>
+                    <option value="2">2 Beds</option>
+                    <option value="3">3 Beds</option>
+                    <option value="4">4+ Beds</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="tApplySearchBtn">
+                  <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+              </div>
+
+              <div class="compare-bar-banner" id="compareTrayBanner" style="display:none;">
+                <span><strong id="compareTrayCount">0</strong> property(ies) selected for comparison (select 2–4).</span>
+                <div class="action-btn-group">
+                  <button type="button" class="btn btn-primary btn-xs" id="goToCompareBtn">Compare Now</button>
+                  <button type="button" class="btn btn-outline btn-xs" id="clearCompareBtn">Clear</button>
+                </div>
+              </div>
+
+              <div id="tSearchResultsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 3. SMART HOUSE MATCHING -->
+          <section class="admin-section" id="section-matching">
+            <div class="dash-card" style="margin-bottom:1.5rem;">
+              <h2 class="dash-card-title"><i class="fa-solid fa-network-wired"></i> Smart House Matching Preferences</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.25rem;">
+                Enter your preferences below to score and rank all Admin-verified homes based on location, budget, bedrooms, and facilities.
+              </p>
+              <form id="smartMatchForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="matchLocation">Preferred Location</label>
+                    <select id="matchLocation" class="form-select">
+                      <option value="">Any Neighborhood</option>
+                      <option value="Bashundhara R/A">Bashundhara R/A</option>
+                      <option value="Gulshan">Gulshan</option>
+                      <option value="Banani">Banani</option>
+                      <option value="Dhanmondi">Dhanmondi</option>
+                      <option value="Uttara">Uttara</option>
+                      <option value="Mirpur">Mirpur</option>
+                      <option value="Chattogram">Chattogram</option>
+                      <option value="Sylhet">Sylhet</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="matchMaxBudget">Target Monthly Budget (৳ Total Cost)</label>
+                    <input type="number" id="matchMaxBudget" class="form-control" placeholder="e.g. 38000" min="1000">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="matchBedrooms">Desired Bedrooms</label>
+                    <select id="matchBedrooms" class="form-select">
+                      <option value="">Any</option>
+                      <option value="1">1 Bedroom</option>
+                      <option value="2">2 Bedrooms</option>
+                      <option value="3">3 Bedrooms</option>
+                      <option value="4">4 Bedrooms</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="matchType">Preferred Property Type</label>
+                    <select id="matchType" class="form-select">
+                      <option value="">Any Type</option>
+                      <option value="Family Apartment">Family Apartment</option>
+                      <option value="Bachelor Mess">Bachelor Mess</option>
+                      <option value="Studio Apartment">Studio Apartment</option>
+                      <option value="Luxury Duplex">Luxury Duplex</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Must-Have Facilities</label>
+                  <div class="facilities-grid" id="matchFacilitiesGrid">
+                    <label class="facility-check-pill"><input type="checkbox" value="Generator"> Generator</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Titas Gas"> Titas Gas</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Lift"> Lift / Elevator</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Parking"> Parking</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="CCTV"> CCTV Security</label>
+                    <label class="facility-check-pill"><input type="checkbox" value="Fiber"> Fiber Internet</label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Find Best Matches
+                </button>
+              </form>
+            </div>
+
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-ranking-star"></i> Ranked House Matches</h2>
+              <div id="smartMatchResultsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 4. COMPARE PROPERTIES (RENT COMPARISON) -->
+          <section class="admin-section" id="section-compare">
+            <div class="dash-card">
+              <div class="dash-toolbar">
+                <div>
+                  <h2 class="dash-card-title" style="margin-bottom:0.2rem;">
+                    <i class="fa-solid fa-code-compare"></i> Rent & Cost Comparison
+                  </h2>
+                  <p style="font-size:0.85rem; color:var(--text-muted);">
+                    Compare 2 to 4 selected properties side-by-side by rent, location, facilities, and total monthly expenses.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="clearComparePageBtn">
+                  Clear Selection
+                </button>
+              </div>
+              <div id="compareTableContainer"></div>
+            </div>
+          </section>
+
+          <!-- 5. SAVED PROPERTIES -->
+          <section class="admin-section" id="section-saved">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-heart"></i> Saved Favorite Properties</h2>
+              <div id="savedPropertiesContainer"></div>
+            </div>
+          </section>
+
+          <!-- 6. MY VISIT REQUESTS -->
+          <section class="admin-section" id="section-visits">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-regular fa-calendar-check"></i> My Active Visit Requests</h2>
+              <div id="tenantActiveVisitsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 7. BOOKING HISTORY -->
+          <section class="admin-section" id="section-history">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-clock-rotate-left"></i> Visit & Booking History</h2>
+              <div id="tenantHistoryContainer"></div>
+            </div>
+          </section>
+
+          <!-- 8. TOTAL COST CALCULATOR -->
+          <section class="admin-section" id="section-calculator">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-calculator"></i> Total Monthly Living Cost Calculator</h2>
+              <div class="calc-grid-2col">
+                <form id="tenantCostCalcForm">
+                  <div class="form-group">
+                    <label for="calcPropertyPreset">Pre-fill From Verified Property (Optional)</label>
+                    <select id="calcPropertyPreset" class="form-select">
+                      <option value="">Custom Manual Entry</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="tCalcRent">Base Monthly Rent (৳)</label>
+                      <input type="number" id="tCalcRent" class="form-control" value="28000" min="0" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="tCalcService">Service Charges (৳)</label>
+                      <input type="number" id="tCalcService" class="form-control" value="4000" min="0">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="tCalcUtilities">Utility Bills (DESCO/WASA ৳)</label>
+                      <input type="number" id="tCalcUtilities" class="form-control" value="3000" min="0">
+                    </div>
+                    <div class="form-group">
+                      <label for="tCalcAdditional">Additional Costs (Internet/Parking ৳)</label>
+                      <input type="number" id="tCalcAdditional" class="form-control" value="1000" min="0">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="tCalcGas">Gas Supply</label>
+                      <select id="tCalcGas" class="form-select">
+                        <option value="Titas Pipeline">Titas Pipeline (৳ 1,080)</option>
+                        <option value="LPG Cylinder">LPG Cylinder (৳ 1,600)</option>
+                        <option value="LPG Central">LPG Central (৳ 1,600)</option>
+                        <option value="Karnaphuli Gas">Karnaphuli Gas (৳ 1,080)</option>
+                        <option value="None">None (৳ 0)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="tCalcAdvance">Advance Deposit (Months)</label>
+                      <input type="number" id="tCalcAdvance" class="form-control" value="2" min="0" max="12">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                    <i class="fa-solid fa-calculator"></i> Calculate Total Expenses
+                  </button>
+                </form>
+
+                <div class="calc-result-box" style="margin-top:0;" id="tCalcResultBox">
+                  <div class="calc-result-header">
+                    <span>Estimated Total Monthly Expense</span>
+                    <span class="badge-accent">BDT / Month</span>
+                  </div>
+                  <div class="calc-total-amount" id="tCalcTotalDisplay">৳ 37,080</div>
+                  <div id="tCalcBreakdownLines" style="font-size:0.86rem; line-height:1.75; color:rgba(255,255,255,0.9); border-top:1px solid rgba(255,255,255,0.18); padding-top:0.75rem;">
+                    Base Rent: ৳ 28,000<br>
+                    Service Charge: ৳ 4,000<br>
+                    Utilities (DESCO/WASA): ৳ 3,000<br>
+                    Gas Supply: ৳ 1,080<br>
+                    Additional Costs: ৳ 1,000
+                  </div>
+                  <div class="calc-breakdown-subtext" style="margin-top:0.75rem;">
+                    Advance Deposit: <strong id="tCalcDepositDisplay">৳ 56,000</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9. SUBMIT COMPLAINTS -->
+          <section class="admin-section" id="section-complaints">
+            <div class="dash-card" style="margin-bottom:1.5rem;">
+              <h2 class="dash-card-title"><i class="fa-solid fa-flag"></i> Submit a Complaint</h2>
+              <form id="tenantComplaintForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="tCompCategory">Complaint Category</label>
+                    <select id="tCompCategory" class="form-select">
+                      <option value="Fake Listing">Fake / Misleading Listing</option>
+                      <option value="Duplicate Listing">Duplicate Listing</option>
+                      <option value="Broker Fraud">Broker Fraud</option>
+                      <option value="Owner Dispute">Owner Dispute</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="tCompProperty">Related Property (Optional)</label>
+                    <select id="tCompProperty" class="form-select">
+                      <option value="">None / General Complaint</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="tCompSubject">Subject <span class="required">*</span></label>
+                  <input type="text" id="tCompSubject" class="form-control" placeholder="Short summary of your complaint" required>
+                </div>
+                <div class="form-group">
+                  <label for="tCompDesc">Description <span class="required">*</span></label>
+                  <textarea id="tCompDesc" rows="3" class="form-control" style="height:auto; padding-top:0.75rem;" placeholder="Describe the issue in detail (min 10 characters)..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Complaint
+                </button>
+              </form>
+            </div>
+
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-solid fa-list-check"></i> My Complaint History</h2>
+              <div id="tenantComplaintsContainer"></div>
+            </div>
+          </section>
+
+          <!-- 10. PROFILE SETTINGS -->
+          <section class="admin-section" id="section-profile">
+            <div class="dash-card">
+              <h2 class="dash-card-title"><i class="fa-regular fa-id-card"></i> Tenant Profile Settings</h2>
+              <form id="tenantProfileForm" style="max-width:620px;">
+                <div class="form-group">
+                  <label for="tProfName">Full Name <span class="required">*</span></label>
+                  <input type="text" id="tProfName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="tProfEmail">Email Address (Read-Only)</label>
+                  <input type="email" id="tProfEmail" class="form-control" disabled style="opacity:0.7;">
+                </div>
+                <div class="form-group">
+                  <label for="tProfPhone">Phone Number (BD) <span class="required">*</span></label>
+                  <input type="tel" id="tProfPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="tProfAddress">Current Address <span class="required">*</span></label>
+                  <input type="text" id="tProfAddress" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Property Details -->
+  <div class="modal-backdrop" id="tenantPropertyModal">
+    <div class="modal-dialog property-modal-dialog">
+      <button class="modal-close" id="closeTenantPropModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="tenantPropertyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Schedule Visit -->
+  <div class="modal-backdrop" id="tenantScheduleModal">
+    <div class="modal-dialog schedule-dialog">
+      <button class="modal-close" id="closeTenantScheduleModal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="schedule-header">
+        <div class="schedule-icon-badge">
+          <i class="fa-solid fa-calendar-check text-green"></i>
+        </div>
+        <h3 id="tSchedTitle">Schedule a House Visit</h3>
+        <p id="tSchedLoc" class="text-muted"></p>
+      </div>
+      <form id="tenantScheduleForm">
+        <input type="hidden" id="tSchedPropId">
+        <div class="form-group">
+          <label>Visit Type</label>
+          <div class="radio-pill-group">
+            <label class="radio-pill">
+              <input type="radio" name="tVisitType" value="Physical Visit" checked>
+              <span><i class="fa-solid fa-person-walking"></i> Physical Visit</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="tVisitType" value="Video Walkthrough">
+              <span><i class="fa-solid fa-video"></i> Video Tour</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tVisitDate">Preferred Date <span class="required">*</span></label>
+            <input type="date" id="tVisitDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="tVisitTime">Preferred Time Slot <span class="required">*</span></label>
+            <select id="tVisitTime" class="form-select" required>
+              <option value="Morning (10:00 AM - 12:00 PM)">Morning (10:00 AM - 12:00 PM)</option>
+              <option value="Afternoon (02:00 PM - 04:00 PM)">Afternoon (02:00 PM - 04:00 PM)</option>
+              <option value="Late Afternoon (04:30 PM - 06:30 PM)">Late Afternoon (04:30 PM - 06:30 PM)</option>
+              <option value="Evening (07:00 PM - 08:30 PM)">Evening (07:00 PM - 08:30 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tVisitNotes">Notes for Owner (Optional)</label>
+          <textarea id="tVisitNotes" rows="2" class="form-control" style="height:auto; padding-top:0.6rem;" placeholder="e.g. Moving in with family next month."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-calendar-check"></i> Submit Visit Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/tenant-dashboard.js"></script>
+</body>
+</html>

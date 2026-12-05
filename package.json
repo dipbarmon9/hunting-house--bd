@@ -1,0 +1,33 @@
+{
+  "name": "hunting-house-bd",
+  "version": "1.0.0",
+  "description": "Hunting House BD - Rental House Finding Web Application (Node.js, Express, MongoDB, JWT, bcrypt)",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "seed:admin": "node server/seedAdmin.js",
+    "test:auth": "node server/testAuth.js",
+    "test:api": "node server/testApi.js",
+    "test:admin": "node server/testAdminApi.js",
+    "test:owner": "node server/testOwnerApi.js",
+    "test:tenant": "node server/testTenantApi.js"
+  },
+  "keywords": [
+    "real-estate",
+    "rental",
+    "bangladesh",
+    "express",
+    "mongodb",
+    "jwt"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
