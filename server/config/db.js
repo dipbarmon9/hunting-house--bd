@@ -100,6 +100,19 @@ async function getDatabaseStatus() {
   }
 }
 
+function isJsonStorageActive() {
+  const mode = String(process.env.DB_MODE || '').trim().toLowerCase();
+  if (mode === 'json') return true;
+  if (mode === 'mongodb') return false;
+  return !isMongoConfigured();
+}
+
+function getStorageMode() {
+  return isJsonStorageActive() ? 'json' : 'mongodb';
+}
+
 module.exports = connectDB;
 module.exports.getDatabaseStatus = getDatabaseStatus;
 module.exports.isMongoConfigured = isMongoConfigured;
+module.exports.isJsonStorageActive = isJsonStorageActive;
+module.exports.getStorageMode = getStorageMode;

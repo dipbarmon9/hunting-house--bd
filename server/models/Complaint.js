@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { createModelProxy } = require('../services/jsonModelFactory');
 
 const complaintSchema = new mongoose.Schema(
   {
@@ -61,4 +62,5 @@ const complaintSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model('Complaint', complaintSchema);
+const ComplaintModel = mongoose.model('Complaint', complaintSchema);
+module.exports = createModelProxy('complaints', ComplaintModel);

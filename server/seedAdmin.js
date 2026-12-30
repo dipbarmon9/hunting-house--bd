@@ -6,11 +6,15 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');
+const { isJsonStorageActive } = require('./config/db');
 const User = require('./models/User');
 
 async function seedAdmin() {
+  const usingJson = isJsonStorageActive();
   try {
-    await connectDB();
+    if (!usingJson) {
+      await connectDB();
+    }
 
     const adminEmail = (process.env.ADMIN_EMAIL || 'admin@huntinghousebd.com').trim().toLowerCase();
     const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@HHBD2026!';
@@ -44,7 +48,9 @@ async function seedAdmin() {
     console.error('Failed to seed admin account:', err.message);
     process.exitCode = 1;
   } finally {
-    await mongoose.connection.close();
+    if (!usingJson) {
+      await mongoose.connection.close();
+    }
   }
 }
 

@@ -628,7 +628,7 @@
 
       <div class="steps-grid">
         <!-- Step 1 -->
-        <div class="step-card">
+        <div class="step-card clickable-step" data-step="register" role="button" tabindex="0">
           <div class="step-number">01</div>
           <div class="step-icon">
             <i class="fa-solid fa-user-plus"></i>
@@ -637,11 +637,12 @@
           <p class="step-desc">
             Sign up in under 60 seconds as a Tenant, Student, or Property Owner using your mobile number or email.
           </p>
+          <span class="step-action-link">Create Account <i class="fa-solid fa-arrow-right"></i></span>
           <div class="step-connector"></div>
         </div>
 
         <!-- Step 2 -->
-        <div class="step-card">
+        <div class="step-card clickable-step" data-step="search" role="button" tabindex="0">
           <div class="step-number">02</div>
           <div class="step-icon">
             <i class="fa-solid fa-magnifying-glass-location"></i>
@@ -650,11 +651,12 @@
           <p class="step-desc">
             Filter thousands of verified houses by Dhaka neighborhood, budget, bedroom count, and bachelor suitability.
           </p>
+          <span class="step-action-link">Search Homes <i class="fa-solid fa-arrow-right"></i></span>
           <div class="step-connector"></div>
         </div>
 
         <!-- Step 3 -->
-        <div class="step-card">
+        <div class="step-card clickable-step" data-step="compare" role="button" tabindex="0">
           <div class="step-number">03</div>
           <div class="step-icon">
             <i class="fa-solid fa-code-compare"></i>
@@ -663,11 +665,12 @@
           <p class="step-desc">
             Review detailed photos, true utility costs, floor levels, parking availability, and owner policies side-by-side.
           </p>
+          <span class="step-action-link">Compare Houses <i class="fa-solid fa-arrow-right"></i></span>
           <div class="step-connector"></div>
         </div>
 
         <!-- Step 4 -->
-        <div class="step-card">
+        <div class="step-card clickable-step" data-step="visit" role="button" tabindex="0">
           <div class="step-number">04</div>
           <div class="step-icon">
             <i class="fa-solid fa-calendar-days"></i>
@@ -676,6 +679,7 @@
           <p class="step-desc">
             Book a physical tour or high-definition live video walkthrough directly with the landlord and finalize your agreement.
           </p>
+          <span class="step-action-link">Book a Visit <i class="fa-solid fa-arrow-right"></i></span>
         </div>
       </div>
     </div>
@@ -1270,6 +1274,40 @@
           <i class="fa-solid fa-calendar-check"></i> Confirm Appointment
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- 4. Compare Houses Modal -->
+  <div class="modal-backdrop" id="compareHousesModal">
+    <div class="modal-dialog compare-modal-dialog">
+      <button class="modal-close" id="closeCompareModal" aria-label="Close compare modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="compare-modal-header">
+        <div>
+          <span class="section-tag" style="margin-bottom:0.5rem;"><i class="fa-solid fa-code-compare"></i> Side-by-Side Comparison</span>
+          <h3>Compare Houses &amp; True Monthly Costs</h3>
+          <p class="text-muted">Base rent, utility charges, floor levels, facilities &amp; advance deposits compared clearly.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="clearCompareModalBtn">
+          <i class="fa-solid fa-trash-can"></i> Clear Selection
+        </button>
+      </div>
+      <div id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Compare Houses Tray -->
+  <div class="landing-compare-bar" id="landingCompareBar">
+    <div class="lcb-info">
+      <i class="fa-solid fa-code-compare text-green"></i>
+      <span><strong id="lcbCount">0</strong> house(s) selected to compare (pick 2–4)</span>
+    </div>
+    <div class="lcb-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="lcbClearBtn">Clear</button>
+      <button type="button" class="btn btn-primary btn-sm" id="lcbOpenBtn">
+        <i class="fa-solid fa-table-columns"></i> Compare Houses
+      </button>
     </div>
   </div>
 

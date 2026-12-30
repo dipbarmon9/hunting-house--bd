@@ -356,8 +356,9 @@ if (DOM.currentYear) {
 // 4. PROPERTY RENDERING & FILTERING
 // ==========================================
 
-// Active properties list (populated from /api/properties when backend is running; falls back to sampleProperties offline)
+// Active properties list (populated from /api/properties when backend has verified listings; falls back to sampleProperties otherwise)
 let activeProperties = [...sampleProperties];
+let compareIds = [];
 
 function normalizeDbProperty(p) {
   const typeClass =
@@ -404,7 +405,7 @@ async function loadVerifiedPropertiesFromApi() {
     try { user = JSON.parse(localStorage.getItem('hhbd_user') || 'null'); } catch { user = null; }
 
     if (token && user && user.role === 'tenant') {
-      const savedRes = await fetch('/api/tenant/saved', {
+      const savedRes = await fetch(`${getApiBaseUrl()}/api/tenant/saved`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (savedRes.ok) {
@@ -415,10 +416,10 @@ async function loadVerifiedPropertiesFromApi() {
       }
     }
 
-    const res = await fetch('/api/properties');
+    const res = await fetch(`${getApiBaseUrl()}/api/properties`);
     if (res.ok) {
       const data = await res.json();
-      if (data && Array.isArray(data.properties)) {
+      if (data && Array.isArray(data.properties) && data.properties.length > 0) {
         activeProperties = data.properties.map(normalizeDbProperty);
       }
     }
@@ -443,6 +444,7 @@ function renderProperties(list) {
 
   list.forEach(prop => {
     const isBookmarked = bookmarkedIds.has(String(prop.id)) || bookmarkedIds.has(prop.id);
+    const isCompared = compareIds.includes(String(prop.id));
     const card = document.createElement('div');
     card.className = 'property-card';
     card.innerHTML = `
@@ -454,6 +456,9 @@ function renderProperties(list) {
           </span>
           ${prop.tags[1] ? `<span class="property-badge badge-verified"><i class="fa-solid fa-circle-dot"></i> ${prop.tags[1]}</span>` : ''}
         </div>
+        <button type="button" class="compare-card-btn ${isCompared ? 'active' : ''}" data-id="${prop.id}" title="${isCompared ? 'Remove from comparison' : 'Compare this property'}">
+          <i class="fa-solid fa-code-compare"></i> ${isCompared ? 'Added' : 'Compare'}
+        </button>
         <button class="fav-btn ${isBookmarked ? 'active' : ''}" data-id="${prop.id}" title="${isBookmarked ? 'Remove from saved' : 'Save property'}">
           <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
         </button>
@@ -574,6 +579,15 @@ function attachCardEvents() {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-id');
       openScheduleModal(id);
+    });
+  });
+
+  // Compare House Toggle
+  document.querySelectorAll('.compare-card-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-id');
+      toggleCompareProperty(id);
     });
   });
 }
@@ -781,22 +795,32 @@ if (DOM.calcRent && DOM.calcService && DOM.calcUtilities) {
 }
 
 // ==========================================
-// 7. MODALS LOGIC
+// 7. MODALS & COMPARE HOUSES LOGIC
 // ==========================================
+const compareModalEl = document.getElementById('compareHousesModal');
+const closeCompareModalBtn = document.getElementById('closeCompareModal');
+const clearCompareModalBtn = document.getElementById('clearCompareModalBtn');
+const compareModalBodyEl = document.getElementById('compareModalBody');
+const landingCompareBarEl = document.getElementById('landingCompareBar');
+const lcbCountEl = document.getElementById('lcbCount');
+const lcbClearBtnEl = document.getElementById('lcbClearBtn');
+const lcbOpenBtnEl = document.getElementById('lcbOpenBtn');
 
 // Helper to open/close modal
 function openModal(modalEl) {
+  if (!modalEl) return;
   modalEl.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
 function closeModal(modalEl) {
+  if (!modalEl) return;
   modalEl.classList.remove('open');
   document.body.style.overflow = '';
 }
 
 // Close Modals on backdrop click
-[DOM.authModal, DOM.propertyDetailsModal, DOM.scheduleModal].forEach(modal => {
+[DOM.authModal, DOM.propertyDetailsModal, DOM.scheduleModal, compareModalEl].forEach(modal => {
   if (modal) {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -816,6 +840,9 @@ if (DOM.closePropertyModal) {
 if (DOM.closeScheduleModal) {
   DOM.closeScheduleModal.addEventListener('click', () => closeModal(DOM.scheduleModal));
 }
+if (closeCompareModalBtn) {
+  closeCompareModalBtn.addEventListener('click', () => closeModal(compareModalEl));
+}
 
 // Keyboard ESC to close any modal
 document.addEventListener('keydown', (e) => {
@@ -823,9 +850,236 @@ document.addEventListener('keydown', (e) => {
     closeModal(DOM.authModal);
     closeModal(DOM.propertyDetailsModal);
     closeModal(DOM.scheduleModal);
+    closeModal(compareModalEl);
     closeMobileDrawer();
   }
 });
+
+function updateCompareBarUI() {
+  document.querySelectorAll('.compare-card-btn').forEach((btn) => {
+    const id = String(btn.getAttribute('data-id'));
+    const active = compareIds.includes(id);
+    btn.classList.toggle('active', active);
+    btn.title = active ? 'Remove from comparison' : 'Compare this property';
+    btn.innerHTML = `<i class="fa-solid fa-code-compare"></i> ${active ? 'Added' : 'Compare'}`;
+  });
+
+  if (landingCompareBarEl && lcbCountEl) {
+    lcbCountEl.textContent = String(compareIds.length);
+    landingCompareBarEl.classList.toggle('visible', compareIds.length > 0);
+  }
+  if (lcbOpenBtnEl) {
+    lcbOpenBtnEl.disabled = compareIds.length < 2;
+  }
+}
+
+function toggleCompareProperty(rawId) {
+  const id = String(rawId);
+  const idx = compareIds.indexOf(id);
+
+  if (idx >= 0) {
+    compareIds.splice(idx, 1);
+    updateCompareBarUI();
+    showToast('Removed property from comparison list.', 'info');
+    return false;
+  }
+
+  if (compareIds.length >= 4) {
+    showToast('You can compare up to 4 houses side-by-side at once.', 'info');
+    return false;
+  }
+
+  compareIds.push(id);
+  updateCompareBarUI();
+  if (compareIds.length === 1) {
+    showToast('1 house selected. Select 1 more house to compare side-by-side.', 'info');
+  } else {
+    showToast(`${compareIds.length} houses ready to compare! Click "Compare Now" below.`, 'success');
+  }
+  return true;
+}
+
+function clearCompareSelection() {
+  compareIds = [];
+  updateCompareBarUI();
+  closeModal(compareModalEl);
+}
+
+function computeLocalComparisonItem(prop) {
+  const gasCost = prop.gasType === 'Titas Pipeline' ? 1080 : 1600;
+  const totalMonthlyCost = Number(prop.rent) + Number(prop.serviceCharge) + Number(prop.utilitiesEstimate) + gasCost;
+  const advanceMonths = Number(prop.advanceMonths ?? 2);
+  return {
+    id: String(prop.id),
+    title: prop.title,
+    location: prop.fullAddress || prop.location,
+    propertyType: prop.type,
+    bedrooms: prop.bedrooms,
+    bathrooms: prop.bathrooms,
+    size: prop.size,
+    floor: prop.floor || 'Standard Floor',
+    image: prop.image,
+    amenities: Array.isArray(prop.amenities) ? prop.amenities : [],
+    costBreakdown: {
+      baseRent: Number(prop.rent),
+      serviceCharge: Number(prop.serviceCharge),
+      utilitiesEstimate: Number(prop.utilitiesEstimate),
+      gasType: prop.gasType,
+      gasCost,
+      totalMonthlyCost,
+      advanceMonths,
+      securityDeposit: Number(prop.rent) * advanceMonths
+    }
+  };
+}
+
+function renderCompareModalTable(items) {
+  if (!compareModalBodyEl) return;
+
+  const minTotal = Math.min(...items.map((item) => item.costBreakdown.totalMonthlyCost));
+
+  compareModalBodyEl.innerHTML = `
+    <div class="landing-compare-table-wrap">
+      <table class="landing-compare-table">
+        <thead>
+          <tr>
+            <th>Property Feature</th>
+            ${items.map((item) => `
+              <th>
+                <img src="${item.image}" alt="${item.title}" class="compare-col-img">
+                <div>${item.title}</div>
+                <small style="font-weight:500; color:var(--text-muted);">${item.location}</small>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Property Type</td>
+            ${items.map((item) => `<td>${item.propertyType}</td>`).join('')}
+          </tr>
+          <tr>
+            <td>Specs & Floor</td>
+            ${items.map((item) => `<td>${item.bedrooms} Bed • ${item.bathrooms} Bath • ${item.size}<br><small style="color:var(--text-muted);">${item.floor}</small></td>`).join('')}
+          </tr>
+          <tr>
+            <td>Base Monthly Rent</td>
+            ${items.map((item) => `<td><strong>${formatBDT(item.costBreakdown.baseRent)}</strong></td>`).join('')}
+          </tr>
+          <tr>
+            <td>Service Charge</td>
+            ${items.map((item) => `<td>${formatBDT(item.costBreakdown.serviceCharge)}</td>`).join('')}
+          </tr>
+          <tr>
+            <td>Utilities (DESCO/WASA)</td>
+            ${items.map((item) => `<td>${formatBDT(item.costBreakdown.utilitiesEstimate)}</td>`).join('')}
+          </tr>
+          <tr>
+            <td>Gas Supply</td>
+            ${items.map((item) => `<td>${formatBDT(item.costBreakdown.gasCost)} <small style="color:var(--text-muted);">(${item.costBreakdown.gasType})</small></td>`).join('')}
+          </tr>
+          <tr>
+            <td>Total Est. Monthly Cost</td>
+            ${items.map((item) => {
+              const isBest = item.costBreakdown.totalMonthlyCost === minTotal;
+              return `<td>
+                <strong style="color:var(--primary); font-size:1rem;">${formatBDT(item.costBreakdown.totalMonthlyCost)}</strong>
+                ${isBest ? '<span class="best-price-pill">Lowest Cost</span>' : ''}
+              </td>`;
+            }).join('')}
+          </tr>
+          <tr>
+            <td>Security Deposit</td>
+            ${items.map((item) => `<td>${formatBDT(item.costBreakdown.securityDeposit)} <small style="color:var(--text-muted);">(${item.costBreakdown.advanceMonths} mo)</small></td>`).join('')}
+          </tr>
+          <tr>
+            <td>Key Facilities</td>
+            ${items.map((item) => `<td>${item.amenities.length ? item.amenities.slice(0, 5).join(', ') : 'Standard Residential Utilities'}</td>`).join('')}
+          </tr>
+          <tr>
+            <td>Action</td>
+            ${items.map((item) => `
+              <td>
+                <button type="button" class="btn btn-primary btn-sm compare-visit-btn" data-id="${item.id}">
+                  <i class="fa-regular fa-calendar-check"></i> Schedule Visit
+                </button>
+              </td>
+            `).join('')}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  compareModalBodyEl.querySelectorAll('.compare-visit-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      closeModal(compareModalEl);
+      openScheduleModal(id);
+    });
+  });
+}
+
+async function openCompareModal() {
+  if (compareIds.length < 2) {
+    showToast('Please select at least 2 properties to compare side-by-side.', 'info');
+    return;
+  }
+
+  let items = compareIds
+    .map((id) => activeProperties.find((p) => String(p.id) === String(id)))
+    .filter(Boolean)
+    .map(computeLocalComparisonItem);
+
+  const allMongoIds = compareIds.every((id) => /^[a-f\d]{24}$/i.test(id));
+  if (window.location.protocol !== 'file:' && allMongoIds) {
+    try {
+      const res = await fetch(`${getApiBaseUrl()}/api/properties/compare`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ propertyIds: compareIds })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.properties) && data.properties.length >= 2) {
+          items = data.properties.map((p) => ({
+            id: String(p._id),
+            title: p.title,
+            location: p.address || p.location,
+            propertyType: p.propertyType,
+            bedrooms: p.bedrooms,
+            bathrooms: p.bathrooms,
+            size: typeof p.size === 'number' ? `${p.size.toLocaleString('en-IN')} sq.ft` : String(p.size || ''),
+            floor: p.floor || 'Standard Floor',
+            image: (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
+            amenities: Array.isArray(p.facilities) ? p.facilities : [],
+            costBreakdown: p.costBreakdown
+          }));
+        }
+      }
+    } catch {
+      // Fallback to locally computed cost breakdown
+    }
+  }
+
+  if (items.length < 2) {
+    showToast('Could not load selected properties for comparison.', 'error');
+    return;
+  }
+
+  renderCompareModalTable(items);
+  openModal(compareModalEl);
+}
+
+if (lcbOpenBtnEl) {
+  lcbOpenBtnEl.addEventListener('click', openCompareModal);
+}
+if (lcbClearBtnEl) {
+  lcbClearBtnEl.addEventListener('click', clearCompareSelection);
+}
+if (clearCompareModalBtn) {
+  clearCompareModalBtn.addEventListener('click', clearCompareSelection);
+}
 
 // ==========================================
 // 7B. BACKEND AUTH INTEGRATION (JWT & ROLE REDIRECT)
@@ -1184,6 +1438,9 @@ function openPropertyModal(id) {
       </div>
 
       <div class="pm-action-row">
+        <button class="btn btn-outline w-100" id="pmCompareBtn" type="button">
+          <i class="fa-solid fa-code-compare"></i> ${compareIds.includes(String(prop.id)) ? 'In Compare List' : 'Add to Compare'}
+        </button>
         <button class="btn btn-outline w-100" id="pmShareBtn">
           <i class="fa-solid fa-share-nodes"></i> Share House
         </button>
@@ -1195,6 +1452,12 @@ function openPropertyModal(id) {
   `;
 
   // Attach modal action listeners
+  document.getElementById('pmCompareBtn').addEventListener('click', (e) => {
+    toggleCompareProperty(prop.id);
+    const inList = compareIds.includes(String(prop.id));
+    e.currentTarget.innerHTML = `<i class="fa-solid fa-code-compare"></i> ${inList ? 'In Compare List' : 'Add to Compare'}`;
+  });
+
   document.getElementById('pmScheduleBtn').addEventListener('click', () => {
     closeModal(DOM.propertyDetailsModal);
     openScheduleModal(prop.id);
@@ -1449,13 +1712,87 @@ if (DOM.backToTopBtn) {
 }
 
 // ==========================================
-// 13. INITIALIZATION ON PAGE LOAD
+// 13. INTERACTIVE 4-STEP CARDS & INITIALIZATION
 // ==========================================
+function handleHowItWorksStep(stepKey) {
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('hhbd_user') || 'null'); } catch { user = null; }
+  const token = localStorage.getItem('hhbd_token');
+
+  if (stepKey === 'register') {
+    if (token && user && user.role) {
+      window.location.href = getDashboardPathByRole(user.role);
+    } else {
+      window.location.href = 'register.html';
+    }
+    return;
+  }
+
+  if (stepKey === 'search') {
+    const searchEl = document.getElementById('propertySearchForm') || document.getElementById('properties');
+    if (searchEl) {
+      searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const locInput = document.getElementById('searchLocation');
+    if (locInput) {
+      setTimeout(() => locInput.focus(), 450);
+    }
+    showToast('Select your Location, Property Type, and Budget above, then click Search Houses.', 'info');
+    return;
+  }
+
+  if (stepKey === 'compare') {
+    if (compareIds.length >= 2) {
+      openCompareModal();
+      return;
+    }
+    if (activeProperties.length >= 2) {
+      compareIds = [String(activeProperties[0].id), String(activeProperties[1].id)];
+      updateCompareBarUI();
+      openCompareModal();
+      showToast('Comparing 2 featured houses side-by-side. Use "Compare" on any card to customize.', 'info');
+      return;
+    }
+    const propSection = document.getElementById('properties');
+    if (propSection) propSection.scrollIntoView({ behavior: 'smooth' });
+    showToast('Select at least 2 properties using "Compare" on the cards to view a side-by-side breakdown.', 'info');
+    return;
+  }
+
+  if (stepKey === 'visit') {
+    const preferredId = compareIds[0] || (activeProperties[0] && String(activeProperties[0].id));
+    if (preferredId) {
+      openScheduleModal(preferredId);
+      showToast('Choose your visit date, time slot, and Physical or Video Tour mode.', 'info');
+    } else {
+      const propSection = document.getElementById('properties');
+      if (propSection) propSection.scrollIntoView({ behavior: 'smooth' });
+      showToast('Browse properties below and click "Schedule Visit" on any listing.', 'info');
+    }
+  }
+}
+
+function initHowItWorksSteps() {
+  document.querySelectorAll('.step-card.clickable-step').forEach((card) => {
+    const stepKey = card.getAttribute('data-step');
+    card.addEventListener('click', () => handleHowItWorksStep(stepKey));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleHowItWorksStep(stepKey);
+      }
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Sync navbar with active JWT session if logged in
   syncLandingNavbarAuthState();
 
-  // Load Admin-verified properties from backend API (with offline sample fallback)
+  // Bind interactive 4-step workflow cards
+  initHowItWorksSteps();
+
+  // Load Admin-verified properties from backend API (with sample fallback)
   loadVerifiedPropertiesFromApi();
 
   // Initialize minimum visit date

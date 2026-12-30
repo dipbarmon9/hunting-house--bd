@@ -4,16 +4,21 @@ const crypto = require('crypto');
 const multer = require('multer');
 
 const UPLOAD_ROOT = path.resolve(__dirname, '..', '..', 'uploads', 'properties');
-fs.mkdirSync(UPLOAD_ROOT, { recursive: true });
+try {
+  fs.mkdirSync(UPLOAD_ROOT, { recursive: true });
+} catch {
+  // Read-only serverless deployments cannot create local upload dirs
+}
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
   'image/jpg',
+  'image/pjpeg',
   'image/png',
   'image/webp'
 ]);
 
-const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.jfif', '.png', '.webp']);
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -21,7 +26,8 @@ const storage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();
-    const safeExt = ALLOWED_EXTENSIONS.has(ext) ? ext : '.jpg';
+    const normalizedExt = ext === '.jfif' ? '.jpg' : ext;
+    const safeExt = ALLOWED_EXTENSIONS.has(ext) ? normalizedExt : '.jpg';
     const uniqueName = `prop-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${safeExt}`;
     cb(null, uniqueName);
   }
@@ -30,7 +36,7 @@ const storage = multer.diskStorage({
 function imageFileFilter(req, file, cb) {
   const ext = path.extname(file.originalname || '').toLowerCase();
   if (!ALLOWED_MIME_TYPES.has(file.mimetype) || !ALLOWED_EXTENSIONS.has(ext)) {
-    const err = new Error('Only JPG, JPEG, PNG, and WEBP image files are allowed.');
+    const err = new Error('Only JPG, JPEG, JFIF, PNG, and WEBP image files are allowed.');
     err.statusCode = 400;
     return cb(err, false);
   }

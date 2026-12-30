@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { createModelProxy } = require('../services/jsonModelFactory');
 
 const visitSchema = new mongoose.Schema(
   {
@@ -74,4 +75,5 @@ visitSchema.index(
   }
 );
 
-module.exports = mongoose.model('Visit', visitSchema);
+const VisitModel = mongoose.model('Visit', visitSchema);
+module.exports = createModelProxy('visits', VisitModel);

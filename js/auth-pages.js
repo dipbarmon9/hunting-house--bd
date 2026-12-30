@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } = window.HHBDAuth;
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const BD_PHONE_REGEX = /^(\+?880|0)?1[3-9]\d{8}$/;
+  const BD_PHONE_REGEX = /^(\+?8800?|0)?1[3-9]\d{7,8}$/;
 
   // Redirect already authenticated users away from login/register
   const existingToken = getToken();

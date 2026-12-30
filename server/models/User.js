@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { createModelProxy } = require('../services/jsonModelFactory');
 
 const userSchema = new mongoose.Schema(
   {
@@ -23,7 +24,7 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Phone number is required'],
       trim: true,
       match: [
-        /^(\+?880|0)?1[3-9]\d{8}$/,
+        /^(\+?8800?|0)?1[3-9]\d{7,8}$/,
         'Please provide a valid Bangladeshi phone number (e.g., +8801712345678 or 01712345678)'
       ]
     },
@@ -99,4 +100,5 @@ userSchema.methods.toSafeObject = function () {
   };
 };
 
-module.exports = mongoose.model('User', userSchema);
+const UserModel = mongoose.model('User', userSchema);
+module.exports = createModelProxy('users', UserModel);

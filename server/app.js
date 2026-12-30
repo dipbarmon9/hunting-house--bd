@@ -3,7 +3,8 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
-const { isMongoConfigured } = require('./config/db');
+const { isMongoConfigured, isJsonStorageActive } = require('./config/db');
+const { getJsonDbPath } = require('./services/jsonDb');
 const { requestMonitor } = require('./middleware/requestMonitor');
 const { getServerHealth, getDatabaseHealth } = require('./controllers/healthController');
 const authRoutes = require('./routes/authRoutes');
@@ -90,9 +91,11 @@ app.use(express.static(ROOT_DIR));
 app.use('/api/*', apiNotFound);
 app.use(errorHandler);
 
-// Start server (remains online to report accurate DB status even if MongoDB is Not Configured or Disconnected)
+// Start server (uses Local JSON Database automatically when MongoDB is not configured)
 async function startServer() {
-  if (!isMongoConfigured()) {
+  if (isJsonStorageActive()) {
+    console.log(`Local JSON Database active: ${getJsonDbPath()}`);
+  } else if (!isMongoConfigured()) {
     console.warn('Notice: MONGODB_URI is not configured in .env. Server will start and report Database Status as "Not Configured".');
   } else {
     try {

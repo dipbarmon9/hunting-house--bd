@@ -64,7 +64,7 @@ router.post('/', protect, authorize('tenant'), async (req, res, next) => {
       });
     }
 
-    if (property.ownerId.equals(req.user._id)) {
+    if (String(property.ownerId) === String(req.user._id)) {
       return res.status(400).json({
         success: false,
         message: 'You cannot schedule a visit on your own property.'
@@ -160,8 +160,10 @@ router.get('/:id', protect, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Visit not found.' });
     }
 
+    const tId = visit.tenantId && visit.tenantId._id ? visit.tenantId._id : visit.tenantId;
+    const oId = visit.ownerId && visit.ownerId._id ? visit.ownerId._id : visit.ownerId;
     const isParticipant =
-      visit.tenantId._id.equals(req.user._id) || visit.ownerId._id.equals(req.user._id);
+      String(tId) === String(req.user._id) || String(oId) === String(req.user._id);
     if (!isParticipant && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'Access denied.' });
     }
@@ -191,8 +193,8 @@ router.patch('/:id/status', protect, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Visit not found.' });
     }
 
-    const isTenant = visit.tenantId.equals(req.user._id);
-    const isOwner = visit.ownerId.equals(req.user._id);
+    const isTenant = String(visit.tenantId) === String(req.user._id);
+    const isOwner = String(visit.ownerId) === String(req.user._id);
     const isAdmin = req.user.role === 'admin';
 
     if (!isTenant && !isOwner && !isAdmin) {
@@ -273,7 +275,7 @@ router.delete('/:id', protect, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Visit not found.' });
     }
 
-    if (!visit.tenantId.equals(req.user._id) && req.user.role !== 'admin') {
+    if (String(visit.tenantId) !== String(req.user._id) && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'Access denied.' });
     }
 

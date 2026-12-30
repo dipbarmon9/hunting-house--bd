@@ -22,7 +22,8 @@ function isSafeImageUrl(url) {
   const trimmed = url.trim();
   return (
     trimmed.startsWith('/uploads/properties/') ||
-    /^https?:\/\/.+/i.test(trimmed)
+    /^https?:\/\/.+/i.test(trimmed) ||
+    /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)
   );
 }
 
@@ -352,7 +353,8 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Property not found.' });
     }
 
-    const isOwner = req.user && property.ownerId && property.ownerId._id.equals(req.user._id);
+    const ownerRefId = property.ownerId && property.ownerId._id ? property.ownerId._id : property.ownerId;
+    const isOwner = req.user && property.ownerId && String(ownerRefId) === String(req.user._id);
     const isAdmin = req.user && req.user.role === 'admin';
 
     if (property.verificationStatus !== 'verified' && !isOwner && !isAdmin) {
@@ -447,7 +449,7 @@ router.put('/:id', protect, authorize('owner', 'admin'), async (req, res, next) 
       return res.status(404).json({ success: false, message: 'Property not found.' });
     }
 
-    const isOwner = property.ownerId.equals(req.user._id);
+    const isOwner = String(property.ownerId) === String(req.user._id);
     if (!isOwner && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
@@ -552,7 +554,7 @@ router.delete('/:id', protect, authorize('owner', 'admin'), async (req, res, nex
       return res.status(404).json({ success: false, message: 'Property not found.' });
     }
 
-    const isOwner = property.ownerId.equals(req.user._id);
+    const isOwner = String(property.ownerId) === String(req.user._id);
     if (!isOwner && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,

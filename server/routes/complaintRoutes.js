@@ -109,7 +109,8 @@ router.get('/:id', protect, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Complaint not found.' });
     }
 
-    const isOwner = complaint.userId._id.equals(req.user._id);
+    const ownerRefId = complaint.userId && complaint.userId._id ? complaint.userId._id : complaint.userId;
+    const isOwner = String(ownerRefId) === String(req.user._id);
     if (!isOwner && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'Access denied.' });
     }
@@ -180,7 +181,7 @@ router.delete('/:id', protect, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Complaint not found.' });
     }
 
-    const isAuthor = complaint.userId.equals(req.user._id);
+    const isAuthor = String(complaint.userId) === String(req.user._id);
     if (!isAuthor && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'Access denied.' });
     }

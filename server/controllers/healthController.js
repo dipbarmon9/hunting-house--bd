@@ -1,11 +1,22 @@
 const connectDB = require('../config/db');
-const { getDatabaseStatus, isMongoConfigured } = require('../config/db');
+const { getDatabaseStatus, isMongoConfigured, isJsonStorageActive } = require('../config/db');
 const {
   getBackendRequestHistory,
   clearBackendRequestHistory
 } = require('../middleware/requestMonitor');
 
 async function probeDatabase() {
+  if (isJsonStorageActive()) {
+    return {
+      configured: true,
+      connected: true,
+      status: 'Local JSON Connected',
+      state: 'local_json_ready',
+      storageEngine: 'local-json',
+      pingMs: 1
+    };
+  }
+
   let dbStatus = await getDatabaseStatus();
   if (!dbStatus.connected && isMongoConfigured()) {
     try {
@@ -15,7 +26,10 @@ async function probeDatabase() {
       dbStatus = await getDatabaseStatus();
     }
   }
-  return dbStatus;
+  return {
+    ...dbStatus,
+    storageEngine: 'mongodb'
+  };
 }
 
 /**
