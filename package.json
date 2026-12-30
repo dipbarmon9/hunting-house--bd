@@ -10,7 +10,8 @@
     "test:api": "node server/testApi.js",
     "test:admin": "node server/testAdminApi.js",
     "test:owner": "node server/testOwnerApi.js",
-    "test:tenant": "node server/testTenantApi.js"
+    "test:tenant": "node server/testTenantApi.js",
+    "test:network": "node server/testNetworkApi.js"
   },
   "keywords": [
     "real-estate",

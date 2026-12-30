@@ -849,7 +849,37 @@ function syncLandingNavbarAuthState() {
     user = null;
   }
 
+  const toggleAdminNetworkNav = (show) => {
+    const navWrap = document.getElementById('navLinks');
+    const mobileNavList = document.querySelector('.mobile-nav-list');
+    const existingDesktop = document.getElementById('navNetworkLink');
+    const existingMobile = document.getElementById('mNavNetworkLink');
+
+    if (show) {
+      if (navWrap && !existingDesktop) {
+        const link = document.createElement('a');
+        link.href = 'network.html';
+        link.className = 'nav-item';
+        link.id = 'navNetworkLink';
+        link.textContent = 'Network';
+        navWrap.appendChild(link);
+      }
+      if (mobileNavList && !existingMobile) {
+        const mLink = document.createElement('a');
+        mLink.href = 'network.html';
+        mLink.className = 'mobile-nav-item';
+        mLink.id = 'mNavNetworkLink';
+        mLink.innerHTML = '<i class="fa-solid fa-signal"></i> Network';
+        mobileNavList.appendChild(mLink);
+      }
+    } else {
+      if (existingDesktop) existingDesktop.remove();
+      if (existingMobile) existingMobile.remove();
+    }
+  };
+
   const applyLoggedOutNav = () => {
+    toggleAdminNetworkNav(false);
     if (DOM.loginBtn) {
       DOM.loginBtn.innerHTML = '<i class="fa-regular fa-user"></i> Login';
       DOM.loginBtn.onclick = () => { window.location.href = 'login.html'; };
@@ -869,6 +899,7 @@ function syncLandingNavbarAuthState() {
   };
 
   const applyLoggedInNav = (activeUser) => {
+    toggleAdminNetworkNav(activeUser && activeUser.role === 'admin');
     const dashUrl = getDashboardPathByRole(activeUser.role);
     const handleLogout = async () => {
       try {

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Monitor | Hunting House BD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body" data-required-role="admin">
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+        <div class="logo-text">
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+          <span class="brand-tagline">Admin Network Monitor</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Landing Page</a>
+        <a href="index.html#properties" class="nav-item">Public Listings</a>
+        <a href="admin-dashboard.html" class="nav-item">Admin Dashboard</a>
+        <a href="network.html" class="nav-item active">Network</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="navRefreshStatusBtn">
+          <i class="fa-solid fa-rotate"></i> Refresh Status
+        </button>
+        <button type="button" class="btn btn-primary btn-sm logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <div class="logo-icon small"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <span class="brand-name">Hunting House <span class="brand-badge">BD</span></span>
+        </div>
+        <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Landing Page</a>
+        <a href="admin-dashboard.html" class="mobile-nav-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+        <a href="network.html" class="mobile-nav-item"><i class="fa-solid fa-signal"></i> Network Monitor</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary w-100 logout-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="container">
+      <!-- Banner -->
+      <div class="dashboard-hero-banner" style="background: linear-gradient(135deg, #0a311d 0%, #0f4b2c 100%);">
+        <div>
+          <div class="dashboard-role-pill"><i class="fa-solid fa-signal"></i> Admin-Only Live Diagnostics &bull; <span id="netAutoRefreshInfo">Auto-refresh: 30s</span></div>
+          <h1>Network &amp; API Monitoring</h1>
+          <p id="netLastCheckedLine">Verifying live Backend Server, MongoDB Database, and API Connection status...</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="refreshStatusBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh Status
+          </button>
+          <button type="button" class="btn btn-outline" id="clearHistoryTopBtn" style="color:#fff; border-color:rgba(255,255,255,0.45);">
+            <i class="fa-solid fa-trash-can"></i> Clear Request History
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Indicator Banner -->
+      <div class="net-loading-banner" id="netLoadingBanner">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Checking live Backend Server, MongoDB Database, and API connection status...</span>
+      </div>
+
+      <!-- 3 Distinct Live Status Cards -->
+      <div class="net-status-grid">
+        <!-- 1. Backend Server Status -->
+        <div class="net-status-card state-yellow" id="cardServerStatus">
+          <div class="net-card-top">
+            <span class="net-card-title"><i class="fa-solid fa-server"></i> Backend Server Status</span>
+            <span class="net-indicator yellow" id="badgeServerStatus">
+              <span class="net-dot"></span> Checking...
+            </span>
+          </div>
+          <div class="net-main-value" id="valServerStatus">Checking...</div>
+          <div class="net-meta-line">
+            <span id="metaServerService">Node.js / Express.js</span>
+            <span id="metaServerUptime">Uptime: —</span>
+          </div>
+        </div>
+
+        <!-- 2. MongoDB Database Connection Status -->
+        <div class="net-status-card state-yellow" id="cardDbStatus">
+          <div class="net-card-top">
+            <span class="net-card-title"><i class="fa-solid fa-database"></i> MongoDB Database Status</span>
+            <span class="net-indicator yellow" id="badgeDbStatus">
+              <span class="net-dot"></span> Checking...
+            </span>
+          </div>
+          <div class="net-main-value" id="valDbStatus">Checking...</div>
+          <div class="net-meta-line">
+            <span id="metaDbState">ReadyState: —</span>
+            <span id="metaDbPing">Ping: —</span>
+          </div>
+        </div>
+
+        <!-- 3. API Connection Status -->
+        <div class="net-status-card state-yellow" id="cardApiStatus">
+          <div class="net-card-top">
+            <span class="net-card-title"><i class="fa-solid fa-plug-circle-check"></i> API Connection Status</span>
+            <span class="net-indicator yellow" id="badgeApiStatus">
+              <span class="net-dot"></span> Checking...
+            </span>
+          </div>
+          <div class="net-main-value" id="valApiStatus">Checking...</div>
+          <div class="net-meta-line">
+            <span id="metaApiEndpoint">Endpoint: /api/network/status</span>
+            <span id="metaApiLatency">Latency: —</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Request History Table -->
+      <div class="dash-card">
+        <div class="dash-toolbar">
+          <div>
+            <h2 class="dash-card-title" style="margin-bottom:0.2rem;">
+              <i class="fa-solid fa-clock-rotate-left"></i> API Request History
+            </h2>
+            <p style="font-size:0.84rem; color:var(--text-muted);" id="historyCountLabel">
+              Monitoring real frontend and backend /api/* requests (sensitive tokens &amp; passwords excluded).
+            </p>
+          </div>
+          <div class="action-btn-group">
+            <button type="button" class="btn btn-outline btn-sm" id="clearHistoryBtn">
+              <i class="fa-solid fa-trash-can"></i> Clear Request History
+            </button>
+          </div>
+        </div>
+
+        <div class="dash-toolbar" style="margin-bottom:1rem;">
+          <div class="dash-toolbar-filters">
+            <select id="netSourceFilter" class="form-select">
+              <option value="all">All Sources (Frontend + Backend)</option>
+              <option value="frontend">Frontend Browser Requests</option>
+              <option value="backend">Backend Express Requests</option>
+            </select>
+            <select id="netMethodFilter" class="form-select">
+              <option value="all">All HTTP Methods</option>
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="PATCH">PATCH</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <select id="netOutcomeFilter" class="form-select">
+              <option value="all">All Responses</option>
+              <option value="success">Success (2xx)</option>
+              <option value="error">Errors (4xx / 5xx / Network Fail)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="networkHistoryContainer"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/network.js"></script>
+</body>
+</html>
